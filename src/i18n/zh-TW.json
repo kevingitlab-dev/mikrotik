@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "title": "MikroTik 專業技術服務團隊｜企業網路架構、資安加固與高可用工程",
+    "description": "MikroTik Certified Consultant 團隊，提供 RouterOS v6/v7 企業網路架構設計、WireGuard/IPsec 多據點 VPN、BGP/OSPF、多線負載平衡與資安加固，並交付完整文件。",
+    "ogTitle": "MikroTik 專業技術服務團隊",
+    "locale": "zh_TW"
+  },
+  "brand": "MikroTik 專業技術服務團隊",
+  "common": {
+    "skip": "跳到主要內容",
+    "toTop": "回到頁首",
+    "tunnel": "加密通道"
+  },
+  "nav": {
+    "about": "關於我們",
+    "services": "專業服務",
+    "cases": "架構案例",
+    "comparison": "優勢比較",
+    "process": "服務流程",
+    "faq": "常見問題",
+    "cta": "免費架構諮詢",
+    "menuOpen": "開啟選單",
+    "menuClose": "關閉選單",
+    "mainNav": "主要導覽",
+    "lang": "語言切換"
+  },
+  "hero": {
+    "badge": "MIKROTIK CERTIFIED CONSULTANT · ROUTEROS v6 / v7",
+    "title": "企業級 MikroTik 架構設計、資安加固與高可用網路工程",
+    "subtitle": "從多據點 WireGuard 骨幹、BGP/OSPF 動態路由到防火牆稽核，我們以可回滾、可驗收、附完整文件的方式，把網路做成可長期維運的基礎設施。",
+    "cta1": "啟動需求評估",
+    "cta2": "瀏覽服務項目",
+    "stat1": "RouterOS 版本",
+    "stat2": "驗收交付",
+    "stat2v": "附 Export 備份與拓樸文件",
+    "stat3": "施作方式",
+    "stat3v": "遠端 / 現場",
+    "diagramLabel": "核心網路架構示意圖：Multi-WAN、防火牆、核心路由與 WireGuard 網狀 VPN",
+    "wan": "多線 WAN",
+    "firewall": "防火牆",
+    "core": "核心路由",
+    "lan": "內網 VLAN",
+    "branch": "分點",
+    "mesh": "WireGuard 網狀"
+  },
+  "about": {
+    "eyebrow": "ABOUT",
+    "title": "團隊實力與國際認證",
+    "intro": "團隊持有 MikroTik Certified Consultant、MTCNA、MTCRE、ISO 27001:2022 LA、Google Cybersecurity 與 Fortinet FCP-NS 等認證，兼具路由工程與資安稽核背景，能把設計、施作與合規文件一次補齊。",
+    "certTitle": "認證與資格",
+    "certs": [
+      { "name": "MikroTik Certified Network Associate" },
+      { "name": "MikroTik Certified Routing Engineer" },
+      { "name": "ISC2 Certified in Cybersecurity" },
+      { "name": "Fortinet Certified Professional, Network Security" },
+      { "name": "Google Cybersecurity Certificate" }
+    ],
+    "valuesTitle": "三項核心價值",
+    "values": [
+      { "title": "直擊痛點", "desc": "先釐清斷線、頻寬、權限與合規的真正瓶頸，再提出對應架構，不賣用不到的功能。" },
+      { "title": "高成本效益", "desc": "以 MikroTik 硬體與 RouterOS 授權取代昂貴封閉方案，常見企業場景可大幅降低採購與授權成本。" },
+      { "title": "長期技術夥伴", "desc": "交付後提供設定備份、變更紀錄與遠端支援，升級與擴點時由同一批工程師接手。" }
+    ]
+  },
+  "services": {
+    "eyebrow": "SERVICES",
+    "title": "專業技術服務",
+    "intro": "三項旗艦服務涵蓋多數企業需求，其餘進階項目可依現場環境單獨或組合承接。",
+    "flagshipTitle": "旗艦服務",
+    "advancedTitle": "進階技術服務",
+    "consult": "針對此項諮詢",
+    "flagship": [
+      { "title": "總部與多據點 Hub & Spoke 架構", "desc": "規劃位址、路由與備援，讓總部與各分點以統一政策互通，並可集中管理與監控。" },
+      { "title": "RouterOS 資安防護與稽核", "desc": "防火牆規則重整、管理介面收斂、服務最小化與設定稽核，產出可對應 ISO 27001 的檢核紀錄。" },
+      { "title": "WireGuard 高效能加密 VPN", "desc": "以 WireGuard 建立低延遲站對站與遠端員工連線，含金鑰輪替與存取範圍控管。" }
+    ],
+    "advanced": [
+      { "title": "VPN 建置", "desc": "IPsec、WireGuard、L2TP 與 SSTP 依場景選型與調校。" },
+      { "title": "BGP/OSPF 動態路由", "desc": "多區域 OSPF、BGP 對等與路由過濾，支援多出口與 ISP 互連。" },
+      { "title": "QoS Queue Tree 頻寬治理", "desc": "依部門、應用與時段分級限速，保障關鍵服務延遲。" },
+      { "title": "多線負載平衡與 Failover", "desc": "PCC 分流搭配 Netwatch 偵測，斷線時自動切換。" },
+      { "title": "WISP/ISP 核心骨幹", "desc": "PPPoE 集中、骨幹路由與使用者頻寬管理架構。" },
+      { "title": "CAPsMAN 無線整合", "desc": "集中配置多台 AP、漫遊與 SSID/VLAN 對映。" },
+      { "title": "網路資安健檢", "desc": "盤點開放服務、弱點與規則衝突，提供優先順序修補清單。" }
+    ]
+  },
+  "cases": {
+    "eyebrow": "ARCHITECTURE",
+    "title": "中小企業架構實例",
+    "intro": "以下為常見的三種典型架構。實際設計會依據點數量、線路與合規需求調整。",
+    "challenge": "面臨挑戰",
+    "solution": "架構方案",
+    "benefit": "預期效益",
+    "items": [
+      {
+        "tag": "CASE 01",
+        "title": "多據點企業加密骨幹",
+        "subtitle": "Site-to-Site IPsec / WireGuard",
+        "challenge": "各分點以固定 IP 或浮動 IP 上網，人工維護 VPN 容易出錯，遠端員工存取內部系統缺乏統一政策。",
+        "solution": "總部 Core Router 作為 Hub，分點 A/B 以 WireGuard 或 IPsec 建立加密通道，OSPF 或靜態路由自動同步網段，遠端辦公以獨立 Peer 接入並限制可存取範圍。",
+        "benefit": "新增據點只需複製標準範本；通道中斷可由監控與路由備援快速回復，跨點流量全程加密。",
+        "svg": { "hq": "總部 Core Router", "a": "分點 A", "b": "分點 B", "remote": "遠端辦公", "routing": "OSPF 路由", "internet": "Internet" }
+      },
+      {
+        "tag": "CASE 02",
+        "title": "商場／企業公共 Wi-Fi 與 VLAN 隔離",
+        "subtitle": "Hotspot + Guest Isolation",
+        "challenge": "訪客與內部設備共用網段，存在橫向存取風險；公共 Wi-Fi 缺少認證與頻寬限制，影響營運網路。",
+        "solution": "以 VLAN 切分內網與訪客網段，訪客 VLAN 啟用 Hotspot Portal 認證，防火牆禁止訪客存取內網，並以 Queue 限制每位使用者頻寬。",
+        "benefit": "訪客與營運流量完全隔離；可留存認證紀錄，頻寬不再被少數使用者佔滿。",
+        "svg": { "internet": "Internet", "gateway": "閘道路由器", "corp": "內網 VLAN 10", "guest": "訪客 VLAN 20", "portal": "Hotspot 認證", "limit": "頻寬限速", "isolation": "存取隔離" }
+      },
+      {
+        "tag": "CASE 03",
+        "title": "多線路負載平衡與自動容錯",
+        "subtitle": "Dual-WAN PCC + Failover",
+        "challenge": "單一線路中斷即停擺，雙線卻無法同時使用，對外服務與員工上網在尖峰時段互相競爭。",
+        "solution": "ISP 1 與 ISP 2 同時接入，以 PCC 依連線分流；Netwatch 持續偵測各線路閘道，異常時自動調整路由並在恢復後回切。",
+        "benefit": "兩條線路頻寬同時利用；單線故障時使用者幾乎無感切換，並保留事件紀錄。",
+        "svg": { "isp1": "ISP 1", "isp2": "ISP 2", "router": "MikroTik 路由器", "pcc": "PCC 分流策略", "netwatch": "Netwatch 偵測", "lan": "內網 LAN" }
+      }
+    ]
+  },
+  "comparison": {
+    "eyebrow": "COMPARISON",
+    "title": "優勢比較",
+    "intro": "針對企業網路專案最常見的三種合作對象，逐項比較。",
+    "criteria": "評估項目",
+    "ours": "我們的團隊",
+    "si": "傳統 SI 廠商",
+    "freelance": "一般自由接案者",
+    "recommended": "推薦",
+    "rows": [
+      { "label": "技術深度", "ours": "MikroTik 認證顧問，涵蓋路由、VPN 與資安稽核", "si": "多品牌整合，MikroTik 常外包或僅基礎設定", "freelance": "視個人經驗，深度不一" },
+      { "label": "客製化彈性", "ours": "依場景設計，可編寫腳本與標準範本", "si": "多採固定套餐，變更需重新報價", "freelance": "彈性高，但缺少標準化流程" },
+      { "label": "導入成本", "ours": "使用 MikroTik 降低硬體與授權成本，報價明確", "si": "含專案管理與通路費用，成本較高", "freelance": "報價低，後續維護風險自負" },
+      { "label": "長期支援", "ours": "交付文件、備份與遠端支援，可簽維護約", "si": "有維護合約，但響應流程較長", "freelance": "依個人時間，無保證" },
+      { "label": "資安合規", "ours": "ISO 27001:2022 LA 背景，可對應稽核要求", "si": "具合規經驗，但未必熟悉 RouterOS", "freelance": "通常不含合規文件" }
+    ]
+  },
+  "process": {
+    "eyebrow": "PROCESS",
+    "title": "標準服務流程",
+    "intro": "每一階段都有明確交付物，變更前先備份，確保可回滾。",
+    "steps": [
+      { "title": "需求諮詢", "desc": "了解現況、痛點與預算，簽署 NDA 後取得必要資訊。" },
+      { "title": "架構分析", "desc": "審視設備、線路與設定，提出拓樸與風險評估。" },
+      { "title": "方案與報價", "desc": "提出分階段方案、時程與固定範圍報價。" },
+      { "title": "遠端／現場施作", "desc": "於維護窗口施作，採 Safe Mode 與 Export 備份保護。" },
+      { "title": "壓力驗收與交付文件", "desc": "壓力與故障切換測試，交付拓樸圖與設定文件。" }
+    ]
+  },
+  "est": {
+    "eyebrow": "CONTACT",
+    "title": "架構需求評估與快速諮詢",
+    "intro": "填寫下列資訊，右側即時產生技術諮詢摘要。無需註冊，可複製、以 Email 寄出，或轉到 Telegram 與完整表單。",
+    "typeLabel": "需求類型（可複選）",
+    "types": {
+      "vpn": "多據點 VPN",
+      "security": "資安加固",
+      "lb": "負載平衡",
+      "wisp": "WISP/BGP",
+      "capsman": "CAPsMAN",
+      "migrate": "v6 升 v7 遷移"
+    },
+    "scaleLabel": "據點／設備規模",
+    "scale": ["單一據點（1–10 台設備）", "2–5 個據點", "6–20 個據點", "20 個據點以上"],
+    "envLabel": "現有環境簡述",
+    "envPlaceholder": "例如：總部加 3 個分點，目前使用 RB4011，ISP 為光纖與 4G 備援，需要……",
+    "timelineLabel": "期望時程",
+    "timeline": ["1 週內", "2–4 週", "1–3 個月", "尚在評估"],
+    "nameLabel": "姓名／公司",
+    "contactLabel": "聯絡方式（Email 或 Telegram）",
+    "summaryTitle": "技術諮詢摘要",
+    "summaryHeading": "MikroTik 架構諮詢需求",
+    "fType": "需求類型",
+    "fScale": "規模",
+    "fEnv": "現有環境",
+    "fTimeline": "期望時程",
+    "fName": "姓名／公司",
+    "fContact": "聯絡方式",
+    "empty": "尚未選擇",
+    "needType": "請至少選擇一項需求類型，才能產生摘要。",
+    "copy": "一鍵複製摘要",
+    "copied": "摘要已複製到剪貼簿",
+    "copyFail": "複製失敗，請手動選取文字",
+    "email": "以 Email 送出",
+    "telegram": "前往 Telegram",
+    "form": "開啟完整 Google 表單",
+    "mailSubject": "MikroTik 架構諮詢需求",
+    "channelsTitle": "送出途徑",
+    "noBackend": "本頁不會上傳任何資料，內容僅存在於您的瀏覽器。"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "企業常見問題",
+    "items": [
+      { "q": "施作前是否可以簽署 NDA？", "a": "可以。第一次接觸時即可先簽署 NDA，再提供設備設定與網路拓樸，所有資料僅用於本次專案並於結案後依約處理。" },
+      { "q": "遠端施作如何確保不斷線並可回滾？", "a": "變更前先執行 /export 與 binary backup，施作時使用 Safe Mode，連線中斷即自動還原；重大變更排在維護窗口並預先準備回滾腳本。" },
+      { "q": "RouterOS v6 要升級到 v7 嗎？如何評估？", "a": "評估重點為功能相容（例如 BGP、OSPF 設定語法與 WireGuard）、硬體記憶體與現有腳本。我們會先在測試環境驗證並提供分階段升級計畫，必要時保留 v6 的穩定長期版本。" },
+      { "q": "硬體採購有什麼建議？", "a": "依頻寬、加密吞吐量與連線數選型，例如小型據點 hAP，核心使用 RB5009 或 CCR 系列。我們提供型號建議與備品配置，您可自行採購或由我們協助。" },
+      { "q": "交付後如何維護？", "a": "交付含設定備份、拓樸圖與操作說明，並可簽訂年度維護約，包括遠端排障、韌體更新與定期設定備份檢查。" }
+    ]
+  },
+  "footer": {
+    "about": "專注於 MikroTik RouterOS 的企業網路架構、資安與維運服務。",
+    "links": "快速連結",
+    "contact": "聯絡方式",
+    "copy": "© {year} MikroTik 專業技術服務團隊。保留所有權利。",
+    "copyEmail": "複製 Email",
+    "emailCopied": "Email 已複製"
+  }
+}

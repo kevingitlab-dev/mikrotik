@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ros.tengbps.com/sitemap.xml
