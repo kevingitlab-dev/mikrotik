@@ -1,0 +1,42 @@
+---
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = getDict(lang).diagramEnt;
+---
+<svg class="diagram w-full" viewBox="0 0 560 400" role="img" aria-label={d.fig} xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.75" y="0.75" width="558.5" height="398.5" rx="4" fill="#0e1626" stroke="#1e2a44"/>
+
+  <rect class="node" x="70" y="30" width="150" height="50" rx="4"/>
+  <text x="145" y="52" text-anchor="middle" font-size="12.5" font-weight="600">{d.wan1}</text>
+  <text class="sub" x="145" y="69" text-anchor="middle" font-size="10.5">{d.wan1Sub}</text>
+  <rect class="node" x="340" y="30" width="150" height="50" rx="4"/>
+  <text x="415" y="52" text-anchor="middle" font-size="12.5" font-weight="600">{d.wan2}</text>
+  <text class="sub" x="415" y="69" text-anchor="middle" font-size="10.5">{d.wan2Sub}</text>
+
+  <path class="fabric" d="M145 80V120H235V148"/><path class="flow" d="M145 80V120H235V148"/>
+  <path class="fabric" d="M415 80V120H325V148"/><path class="flow" d="M415 80V120H325V148"/>
+  <text class="amber" x="280" y="114" text-anchor="middle" font-size="10.5">PCC · Netwatch Failover</text>
+
+  <rect class="node-key" x="90" y="148" width="380" height="72" rx="4"/>
+  <text x="280" y="176" text-anchor="middle" font-size="13.5" font-weight="700">{d.core}</text>
+  <text class="amber" x="280" y="196" text-anchor="middle" font-size="10.5">Firewall · NAT · WireGuard VPN · QoS</text>
+  <text class="sub" x="280" y="211" text-anchor="middle" font-size="10">RouterOS v7 · Safe Mode</text>
+
+  <path class="fabric" d="M280 220V256"/>
+  <path class="office" d="M115 256H445M115 256V292M280 256V292M445 256V292"/>
+
+  <rect class="node" x="40" y="292" width="150" height="62" rx="4"/>
+  <text x="115" y="317" text-anchor="middle" font-size="12" font-weight="600">{d.vlan1}</text>
+  <text class="sub" x="115" y="336" text-anchor="middle" font-size="10">VLAN 10 · {d.vlan1Sub}</text>
+
+  <rect class="node" x="205" y="292" width="150" height="62" rx="4"/>
+  <text x="280" y="317" text-anchor="middle" font-size="12" font-weight="600">{d.vlan2}</text>
+  <text class="sub" x="280" y="336" text-anchor="middle" font-size="10">VLAN 20 · {d.vlan2Sub}</text>
+
+  <rect class="node" x="370" y="292" width="150" height="62" rx="4"/>
+  <text x="445" y="317" text-anchor="middle" font-size="12" font-weight="600">{d.vlan3}</text>
+  <text class="sub" x="445" y="336" text-anchor="middle" font-size="10">VLAN 30 · {d.vlan3Sub}</text>
+
+  <text class="sub" x="280" y="379" text-anchor="middle" font-size="10">{d.isoNote}</text>
+</svg>

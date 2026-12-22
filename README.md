@@ -17,10 +17,10 @@ npm run preview    # 預覽 dist/
 
 ## 頁面路由
 
-| 語言 | 首頁 | AI 叢集 RoCE | 中小型 ISP |
+| 語言 | 首頁 | AI 叢集 RoCE | 企業網路 |
 | --- | --- | --- | --- |
-| 繁體中文 | `/` | `/ai-cluster/` | `/isp/` |
-| English | `/en/` | `/en/ai-cluster/` | `/en/isp/` |
+| 繁體中文 | `/` | `/ai-cluster/` | `/enterprise/` |
+| English | `/en/` | `/en/ai-cluster/` | `/en/enterprise/` |
 
 所有頁面皆在建置期預渲染為靜態 HTML，並設定 `<html lang>`、獨立 `<title>`、`description` 與 `hreflang`。
 
@@ -42,10 +42,10 @@ src/
     en.json              # 英文文案（鍵結構需與 zh-TW.json 一致）
     index.ts             # getDict / path / 型別定義
   layouts/Base.astro     # HTML 骨架、SEO、hreflang、JSON-LD、Header/Footer
-  views/                 # Home.astro, AiCluster.astro, Isp.astro
+  views/                 # Home.astro, AiCluster.astro, Enterprise.astro
   pages/                 # 對應上述 6 個路由的薄包裝層
-  components/            # Header, Footer, Icon, FabricDiagram, IspDiagram,
-                         # PfcSnippet, ClusterPlanner, IspEstimator, Estimator,
+  components/            # Header, Footer, Icon, FabricDiagram, EnterpriseDiagram,
+                         # PfcSnippet, ClusterPlanner, Estimator,
                          # Credentials, Process, Faq
   scripts/ui.ts          # 剪貼簿複製、Toast、語言偏好記憶、行動選單與 Esc 關閉
 ```

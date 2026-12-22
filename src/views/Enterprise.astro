@@ -1,28 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import IspDiagram from '../components/IspDiagram.astro';
-import IspEstimator from '../components/IspEstimator.astro';
+import EnterpriseDiagram from '../components/EnterpriseDiagram.astro';
 import Estimator from '../components/Estimator.astro';
 import Faq from '../components/Faq.astro';
 import { getDict, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = getDict(lang);
-const t = d.isp;
-const icons = ['route', 'route', 'cpu', 'file', 'gauge', 'shield'];
+const t = d.enterprise;
+const icons = ['route', 'shield', 'cpu', 'file', 'gauge', 'undo'];
 ---
-<Base lang={lang} page="isp">
+<Base lang={lang} page="enterprise">
   <section class="grid-bg border-b border-line">
     <div class="container-x grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.05fr_1fr]">
       <div>
         <p class="eyebrow">{t.eyebrow}</p>
         <h1 class="mt-4 text-4xl font-bold leading-[1.15] tracking-tight text-ink sm:text-5xl">{t.title}</h1>
         <p class="mt-6 max-w-xl text-base leading-relaxed sm:text-lg">{t.subtitle}</p>
-        <div class="mt-9"><a href="#contact" data-preset="isp" class="btn btn-primary">{t.cta}<Icon name="arrow" class="h-4 w-4" /></a></div>
+        <div class="mt-9"><a href="#contact" data-preset="vpn" class="btn btn-primary">{t.cta}<Icon name="arrow" class="h-4 w-4" /></a></div>
       </div>
       <div class="min-w-0">
-        <IspDiagram lang={lang} />
+        <EnterpriseDiagram lang={lang} />
         <p class="mt-3 text-xs text-muted">{d.common.refArch}</p>
       </div>
     </div>
@@ -47,19 +46,18 @@ const icons = ['route', 'route', 'cpu', 'file', 'gauge', 'shield'];
     <div class="container-x">
       <h2 class="h2 mt-0">{t.archTitle}</h2>
       <p class="lead">{t.archDesc}</p>
-      <div class="mt-4 max-w-4xl"><p class="text-sm text-muted">{t.law}</p></div>
+      <ul class="mt-8 grid gap-4 md:grid-cols-3">
+        {t.deliver.map((item, i) => (
+          <li class="panel p-5">
+            <span class="font-mono text-sm text-amber">0{i + 1}</span>
+            <h3 class="mt-3 font-semibold text-ink">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{item.desc}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container-x">
-      <p class="eyebrow">{t.toolEyebrow}</p>
-      <h2 class="h2">{t.toolTitle}</h2>
-      <p class="lead">{t.toolIntro}</p>
-      <div class="mt-10"><IspEstimator lang={lang} /></div>
-    </div>
-  </section>
-
-  <Estimator lang={lang} preset="isp" />
+  <Estimator lang={lang} preset="vpn" />
   <Faq lang={lang} />
 </Base>

@@ -1,13 +1,13 @@
 ---
 import { path, type Lang, getDict } from '../i18n';
 import Icon from './Icon.astro';
-interface Props { lang: Lang; page: 'home' | 'ai' | 'isp' }
+interface Props { lang: Lang; page: 'home' | 'ai' | 'enterprise' }
 const { lang, page } = Astro.props;
 const d = getDict(lang);
-const pageSlug = page === 'home' ? '' : page === 'ai' ? 'ai-cluster' : 'isp';
+const pageSlug = page === 'home' ? '' : page === 'ai' ? 'ai-cluster' : 'enterprise';
 const links = [
   { href: path(lang, 'ai-cluster'), label: d.nav.ai, current: page === 'ai' },
-  { href: path(lang, 'isp'), label: d.nav.isp, current: page === 'isp' },
+  { href: path(lang, 'enterprise'), label: d.nav.enterprise, current: page === 'enterprise' },
   { href: path(lang, '', 'method'), label: d.nav.method, current: false },
   { href: path(lang, '', 'about'), label: d.nav.about, current: false },
   { href: path(lang, '', 'faq'), label: d.nav.faq, current: false },

@@ -8,11 +8,11 @@ import Footer from '../components/Footer.astro';
 import { getDict, path, type Lang } from '../i18n';
 import { SITE } from '../constants';
 
-interface Props { lang: Lang; page: 'home' | 'ai' | 'isp'; redirect?: boolean }
+interface Props { lang: Lang; page: 'home' | 'ai' | 'enterprise'; redirect?: boolean }
 const { lang, page, redirect = false } = Astro.props;
 const d = getDict(lang);
 const meta = d.meta[page];
-const slug = page === 'home' ? '' : page === 'ai' ? 'ai-cluster' : 'isp';
+const slug = page === 'home' ? '' : page === 'ai' ? 'ai-cluster' : 'enterprise';
 const url = SITE + path(lang, slug);
 const urlZh = SITE + path('zh-TW', slug);
 const urlEn = SITE + path('en', slug);
@@ -25,7 +25,7 @@ const ld = {
   email: 'kevinlin_mikrotik@icloud.com',
   areaServed: 'TW',
   availableLanguage: ['zh-TW', 'en'],
-  knowsAbout: ['MikroTik RouterOS', 'RoCEv2', 'PFC', 'ECN', 'BGP', 'OSPF', 'ISP backbone', 'WireGuard'],
+  knowsAbout: ['MikroTik RouterOS', 'RoCEv2', 'PFC', 'ECN', 'Multi-WAN', 'VLAN', 'WireGuard', 'Firewall hardening'],
   sameAs: ['https://t.me/kevinlin31'],
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'kevinlin_mikrotik@icloud.com', availableLanguage: ['zh-TW', 'en'] },
 };

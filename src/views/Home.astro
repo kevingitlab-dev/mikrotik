@@ -14,7 +14,7 @@ const d = getDict(lang);
 const principleIcons = ['file', 'gauge', 'undo'];
 const lines = [
   { key: 'ai' as const, icon: 'cpu', href: path(lang, 'ai-cluster'), preset: 'ai' },
-  { key: 'isp' as const, icon: 'route', href: path(lang, 'isp'), preset: 'isp' },
+  { key: 'enterprise' as const, icon: 'shield', href: path(lang, 'enterprise'), preset: 'vpn' },
 ];
 ---
 <Base lang={lang} page="home" redirect>
@@ -26,7 +26,7 @@ const lines = [
         <p class="mt-6 max-w-xl text-base leading-relaxed sm:text-lg">{d.hero.subtitle}</p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row">
           <a href={path(lang, 'ai-cluster', 'planner')} class="btn btn-primary">{d.hero.cta1}<Icon name="arrow" class="h-4 w-4" /></a>
-          <a href={path(lang, 'isp')} class="btn btn-secondary">{d.hero.cta2}</a>
+          <a href={path(lang, 'enterprise')} class="btn btn-secondary">{d.hero.cta2}</a>
         </div>
       </div>
       <div class="min-w-0">

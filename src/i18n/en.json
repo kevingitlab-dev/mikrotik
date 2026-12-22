@@ -15,21 +15,21 @@
   },
   "meta": {
     "home": {
-      "title": "MikroTik Professional Service Team | ISP Backbone and AI Cluster RoCE Networking",
-      "desc": "MikroTik Certified Consultant. BGP/OSPF backbones for small and mid-size ISPs, and 100G/200G/400G RoCEv2 lossless Ethernet (PFC/ECN) for on-prem LLM clusters, with acceptance tests."
+      "title": "MikroTik Professional Service Team | Enterprise Networking and AI Cluster RoCE",
+      "desc": "MikroTik Certified Consultant. Multi-WAN, VLAN isolation, WireGuard VPN and hardening for SMBs, plus 100G/200G/400G RoCEv2 lossless Ethernet (PFC/ECN) for on-prem LLM clusters, with acceptance tests."
     },
     "ai": {
       "title": "AI Cluster RoCE Network | CRS504 / CRS804 / PFC / ECN Design and Validation | MikroTik Professional Service Team",
       "desc": "Switch selection, PFC/ECN/DSCP configuration and ib_write_bw acceptance for on-prem LLM clusters. Includes a cluster planner and config generator based on MikroTik's official documentation."
     },
-    "isp": {
-      "title": "Small and Mid-size ISP Backbone and Access | BGP / OSPF / PPPoE | MikroTik Professional Service Team",
-      "desc": "BGP peering, OSPF backbone, PPPoE access, IPv6 and monitoring design for small and mid-size ISPs and WISPs, with a capacity estimator."
+    "enterprise": {
+      "title": "Enterprise and SMB Networking | Multi-WAN / VLAN / VPN / Hardening | MikroTik Professional Service Team",
+      "desc": "Multi-WAN load balancing and failover, VLAN and guest isolation, WireGuard VPN, RouterOS security hardening and v6-to-v7 migration for SMBs."
     }
   },
   "nav": {
     "ai": "AI Cluster Network",
-    "isp": "ISP Backbone",
+    "enterprise": "Enterprise Network",
     "method": "Method",
     "about": "Credentials",
     "faq": "FAQ",
@@ -40,10 +40,10 @@
   },
   "hero": {
     "badge": "MIKROTIK CERTIFIED CONSULTANT · ROUTEROS v7 · ROCEv2 / PFC / ECN",
-    "title": "From ISP backbone to GPU cluster: networks you can verify, built on MikroTik",
-    "subtitle": "BGP/OSPF backbones and hardening on RouterOS v7, plus 100G to 400G RoCEv2 lossless Ethernet. Every configuration ships with acceptance tests, every technical claim with a source.",
+    "title": "From enterprise networks to GPU clusters: networks you can verify, built on MikroTik",
+    "subtitle": "Multi-WAN, VLANs, WireGuard VPN and hardening on RouterOS v7, plus 100G to 400G RoCEv2 lossless Ethernet. Every configuration ships with acceptance tests, every technical claim with a source.",
     "cta1": "Plan my AI cluster network",
-    "cta2": "See ISP backbone services",
+    "cta2": "See enterprise network services",
     "fig": "Reference architecture: 4-node AI cluster on a CRS804 switch, showing RoCEv2 traffic classes with PFC/ECN"
   },
   "diagram": {
@@ -70,15 +70,15 @@
         "ib_write_bw stress tests and counter-based acceptance"
       ]
     },
-    "isp": {
+    "enterprise": {
       "tag": "LINE 02",
-      "title": "Small and mid-size ISP / WISP backbone and access",
-      "desc": "Stable, scalable, observable backbones and subscriber access for local ISPs and WISPs.",
+      "title": "Enterprise / SMB networking",
+      "desc": "Stable, segmented and maintainable office and multi-site networks built on RouterOS v7.",
       "points": [
-        "BGP peering, route filtering and multi-homing",
-        "OSPF backbone and PPPoE access concentration",
-        "IPv6 dual stack and bandwidth management",
-        "SNMP, IPFIX and alerting"
+        "Multi-WAN load balancing and automatic failover (PCC)",
+        "VLAN segmentation and guest Wi-Fi isolation",
+        "WireGuard and site-to-site encrypted VPN",
+        "RouterOS firewall hardening, audits and v6-to-v7 migration"
       ]
     }
   },
@@ -128,9 +128,9 @@
     "typeLabel": "Requirement type (multi-select)",
     "types": {
       "ai": "AI cluster network (RoCE)",
-      "isp": "ISP / WISP backbone",
-      "bgp": "BGP / OSPF routing",
-      "vpn": "Multi-site VPN",
+      "multiwan": "Multi-WAN and failover",
+      "vlan": "VLAN and guest isolation",
+      "vpn": "Multi-site / remote VPN",
       "security": "Security hardening and audit",
       "migrate": "v6 to v7 migration"
     },
@@ -173,7 +173,7 @@
     ]
   },
   "footer": {
-    "about": "ISP backbone and AI cluster network engineering focused on MikroTik RouterOS.",
+    "about": "Enterprise and AI cluster RoCEv2 network engineering focused on MikroTik RouterOS.",
     "links": "Quick links",
     "contact": "Contact",
     "copy": "© {year} MikroTik Professional Service Team. All rights reserved.",
@@ -261,46 +261,41 @@
     "unitHead": "# Node side (each unit): trust DSCP, PFC on priority 3, disable 802.3x pause",
     "dl": "Jump to config generator"
   },
-  "isp": {
-    "eyebrow": "ISP BACKBONE",
-    "title": "Small and Mid-size ISP / WISP Backbone and Access",
-    "subtitle": "Scalable, observable backbones and subscriber access for local ISPs and WISPs, built on RouterOS v7 and CCR / CRS hardware.",
-    "cta": "Discuss my backbone",
+  "enterprise": {
+    "eyebrow": "ENTERPRISE & SMB NETWORK",
+    "title": "Enterprise and SMB Network Engineering",
+    "subtitle": "Stable, segmented and handover-ready office networks on RouterOS v7: Multi-WAN, VLANs, WireGuard VPN and security hardening.",
+    "cta": "Discuss my network",
     "capTitle": "Scope of Work",
     "caps": [
-      { "title": "BGP peering and route filtering", "desc": "Upstream transit and peer sessions, prefix filters, prefix limits and multi-homed path selection." },
-      { "title": "OSPF / iBGP backbone", "desc": "Multi-area design, ring redundancy and convergence tuning." },
-      { "title": "PPPoE access concentration", "desc": "Concentrator planning, authentication, plan bandwidth and subscriber management integration." },
-      { "title": "IPv6 dual stack", "desc": "Address planning, DHCPv6-PD and firewall policy." },
-      { "title": "Monitoring and alerting", "desc": "SNMP, IPFIX, Prometheus and Grafana dashboards." },
-      { "title": "Security hardening", "desc": "Management plane restriction, service minimization and configuration audit." }
+      { "title": "Multi-WAN load balancing and failover", "desc": "Dual- or multi-line PCC routing, Netwatch probing and automatic failover to limit single-link outages." },
+      { "title": "VLAN segmentation and guest isolation", "desc": "Separate staff LAN, servers / NAS and guest Wi-Fi with lateral-access controls and bandwidth caps." },
+      { "title": "WireGuard / site-to-site VPN", "desc": "Encrypted branch-to-HQ links and secure remote access to internal resources." },
+      { "title": "RouterOS hardening and audit", "desc": "Management-plane lockdown, least-privilege firewall policy, exposure review and ISO 27001 lens checks." },
+      { "title": "QoS and bandwidth governance", "desc": "Queue prioritization for video meetings, ERP and bulk downloads so one flow never starves the uplink." },
+      { "title": "CAPsMAN and v6-to-v7 migration", "desc": "Centralized AP management, or planned RouterOS v6-to-v7 upgrades with tested rollback." }
     ],
-    "archTitle": "Reference architecture: dual-upstream, dual-core ISP backbone",
-    "archDesc": "Two upstreams connect over BGP to two core routers, which interconnect over OSPF and feed PPPoE concentrators and subscribers.",
-    "toolEyebrow": "TOOL 02",
-    "toolTitle": "Backbone Capacity Estimator",
-    "toolIntro": "Enter subscribers and plan speed for a rough peak demand and link count. This is a simplified planning model with adjustable assumptions, not a guarantee.",
-    "subs": "Subscribers",
-    "plan": "Average plan speed (Mbps)",
-    "conc": "Peak concurrency (%)",
-    "head": "Headroom (%)",
-    "link": "Single link speed (Gbps)",
-    "util": "Target max utilization (%)",
-    "outPeak": "Estimated peak demand",
-    "outRec": "Recommended upstream capacity (with headroom)",
-    "outLinks": "Links required (including N+1 spare)",
-    "outFormula": "Method: subscribers × plan speed × concurrency, times headroom; links = recommended capacity ÷ (link speed × target utilization), rounded up, plus one spare.",
-    "unitG": "Gbps",
-    "lawTitle": "Regulatory note",
-    "law": "CGNAT, log retention and similar topics depend on regulator rules and contracts. We help with technical planning but do not give legal advice."
+    "archTitle": "Reference architecture: dual-WAN failover and three VLANs",
+    "archDesc": "Two WAN links share traffic with automatic failover into a core router handling firewall and WireGuard VPN, feeding isolated office, server and guest VLANs.",
+    "deliver": [
+      { "title": "Topology and IP / VLAN plan", "desc": "Clear documentation of links, subnets, gateways and firewall zones for internal handover." },
+      { "title": "Reversible change record", "desc": "Pre-change exports, Safe Mode execution and scheduled maintenance windows for disruptive edits." },
+      { "title": "Backup and acceptance tests", "desc": "RouterOS export files plus live verification of failover, VPN connectivity and VLAN isolation." }
+    ]
   },
-  "diagramIsp": {
-    "up1": "Upstream A",
-    "up2": "Upstream B",
-    "core1": "Core 1",
-    "core2": "Core 2",
-    "bras": "PPPoE concentrator",
-    "users": "Subscriber access",
-    "fig": "ISP backbone reference architecture: dual upstream, dual core, PPPoE concentrator"
+  "diagramEnt": {
+    "wan1": "WAN A",
+    "wan1Sub": "Primary link",
+    "wan2": "WAN B",
+    "wan2Sub": "Failover / PCC",
+    "core": "MikroTik Core Router",
+    "vlan1": "Office LAN",
+    "vlan1Sub": "Staff",
+    "vlan2": "Servers / NAS",
+    "vlan2Sub": "Controlled",
+    "vlan3": "Guest Wi-Fi",
+    "vlan3Sub": "Isolated",
+    "isoNote": "Firewall rules isolate inter-VLAN lateral traffic",
+    "fig": "Enterprise reference architecture: dual-WAN failover, core firewall and VPN, isolated office, server and guest VLANs"
   }
 }

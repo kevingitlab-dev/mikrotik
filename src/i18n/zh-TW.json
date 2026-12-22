@@ -15,21 +15,21 @@
   },
   "meta": {
     "home": {
-      "title": "MikroTik 專業技術服務團隊｜ISP 骨幹與 AI 叢集 RoCE 網路工程",
-      "desc": "MikroTik Certified Consultant。為中小型 ISP 設計 BGP/OSPF 骨幹，為地端 LLM 叢集規劃 100G/200G/400G RoCEv2 無損乙太網路（PFC/ECN），並附驗收測試。"
+      "title": "MikroTik 專業技術服務團隊｜企業網路工程與 AI 叢集 RoCE 網路",
+      "desc": "MikroTik Certified Consultant。為中小企業打造 Multi-WAN、VLAN 隔離、WireGuard VPN 與資安加固，並為地端 LLM 叢集規劃 100G/200G/400G RoCEv2 無損乙太網路（PFC/ECN），皆附驗收測試。"
     },
     "ai": {
       "title": "AI 叢集 RoCE 網路｜CRS504／CRS804／PFC／ECN 規劃與驗收｜MikroTik 專業技術服務團隊",
       "desc": "地端 LLM 叢集的網路選型、PFC/ECN/DSCP 設定與 ib_write_bw 驗收。內建叢集規劃器與設定產生器，依 MikroTik 官方文件。"
     },
-    "isp": {
-      "title": "中小型 ISP 骨幹與接入｜BGP／OSPF／PPPoE｜MikroTik 專業技術服務團隊",
-      "desc": "中小型 ISP/WISP 的 BGP 對等、OSPF 骨幹、PPPoE 接入、IPv6 與監控設計，附容量估算工具。"
+    "enterprise": {
+      "title": "企業與中小企業網路｜Multi-WAN／VLAN／VPN／資安加固｜MikroTik 專業技術服務團隊",
+      "desc": "中小企業的 Multi-WAN 負載平衡與備援、VLAN 網段與訪客隔離、WireGuard 加密 VPN、RouterOS 資安加固與 v6 升 v7 遷移。"
     }
   },
   "nav": {
     "ai": "AI 叢集網路",
-    "isp": "ISP 骨幹",
+    "enterprise": "企業網路",
     "method": "工程方法",
     "about": "認證",
     "faq": "常見問題",
@@ -40,10 +40,10 @@
   },
   "hero": {
     "badge": "MIKROTIK CERTIFIED CONSULTANT · ROUTEROS v7 · ROCEv2 / PFC / ECN",
-    "title": "從 ISP 骨幹到 GPU 叢集，用 MikroTik 打造可驗證的網路",
-    "subtitle": "RouterOS v7 上的 BGP/OSPF 骨幹與資安加固，以及 100G 至 400G 的 RoCEv2 無損乙太網路。每項設定附驗收測試，每項技術主張附出處。",
+    "title": "從企業網路到 GPU 叢集，用 MikroTik 打造可驗證的網路",
+    "subtitle": "RouterOS v7 上的 Multi-WAN、VLAN、WireGuard VPN 與資安加固，以及 100G 至 400G 的 RoCEv2 無損乙太網路。每項設定附驗收測試，每項技術主張附出處。",
     "cta1": "規劃我的 AI 叢集網路",
-    "cta2": "查看 ISP 骨幹方案",
+    "cta2": "查看企業網路方案",
     "fig": "參考架構：4 節點 AI 叢集與 CRS804 交換器，標示 RoCEv2 流量類別與 PFC/ECN"
   },
   "diagram": {
@@ -70,15 +70,15 @@
         "ib_write_bw 壓力測試與計數器驗收"
       ]
     },
-    "isp": {
+    "enterprise": {
       "tag": "LINE 02",
-      "title": "中小型 ISP／WISP 骨幹與接入",
-      "desc": "為在地 ISP 與 WISP 設計穩定、可擴充、可監控的骨幹與用戶接入。",
+      "title": "一般企業／中小企業網路",
+      "desc": "為辦公室與多據點企業建立穩定、分段隔離且易於維護的網路環境。",
       "points": [
-        "BGP 對等、路由過濾與多出口",
-        "OSPF 骨幹與 PPPoE 接入集中",
-        "IPv6 雙堆疊與頻寬管理",
-        "SNMP、IPFIX 與告警監控"
+        "Multi-WAN 負載平衡與自動容錯（PCC / Failover）",
+        "VLAN 網段規劃與訪客 Wi-Fi 隔離",
+        "WireGuard／Site-to-Site 加密 VPN",
+        "RouterOS 防火牆加固、資安稽核與 v6 升 v7"
       ]
     }
   },
@@ -128,9 +128,9 @@
     "typeLabel": "需求類型（可複選）",
     "types": {
       "ai": "AI 叢集網路（RoCE）",
-      "isp": "ISP／WISP 骨幹",
-      "bgp": "BGP／OSPF 路由",
-      "vpn": "多據點 VPN",
+      "multiwan": "Multi-WAN 與備援",
+      "vlan": "VLAN 與訪客隔離",
+      "vpn": "多據點／遠端 VPN",
       "security": "資安加固與稽核",
       "migrate": "v6 升 v7 遷移"
     },
@@ -173,7 +173,7 @@
     ]
   },
   "footer": {
-    "about": "專注於 MikroTik RouterOS 的 ISP 骨幹與 AI 叢集網路工程。",
+    "about": "專注於 MikroTik RouterOS 的企業網路與 AI 叢集 RoCEv2 網路工程。",
     "links": "快速連結",
     "contact": "聯絡方式",
     "copy": "© {year} MikroTik 專業技術服務團隊。保留所有權利。",
@@ -261,46 +261,41 @@
     "unitHead": "# 節點端（每台）：信任 DSCP、PFC 於優先權 3、關閉 802.3x 暫停",
     "dl": "跳到設定產生器"
   },
-  "isp": {
-    "eyebrow": "ISP BACKBONE",
-    "title": "中小型 ISP／WISP 骨幹與接入",
-    "subtitle": "為在地 ISP 與 WISP 設計可擴充、可監控的骨幹與用戶接入，以 RouterOS v7 與 CCR／CRS 系列實作。",
-    "cta": "討論我的骨幹",
+  "enterprise": {
+    "eyebrow": "ENTERPRISE & SMB NETWORK",
+    "title": "一般企業與中小企業網路工程",
+    "subtitle": "以 RouterOS v7 建立穩定、分段隔離、易於交接的企業網路，涵蓋 Multi-WAN、VLAN、WireGuard VPN 與資安加固。",
+    "cta": "討論我的網路需求",
     "capTitle": "服務範圍",
     "caps": [
-      { "title": "BGP 對等與路由過濾", "desc": "上游 Transit 與同業對等、前綴過濾、前綴數量限制與多出口選路。" },
-      { "title": "OSPF／iBGP 骨幹", "desc": "多區域設計、環狀備援與收斂時間調校。" },
-      { "title": "PPPoE 接入集中", "desc": "接入集中器規劃、認證、頻寬方案與用戶管理整合。" },
-      { "title": "IPv6 雙堆疊", "desc": "位址規劃、DHCPv6-PD 與防火牆策略。" },
-      { "title": "監控與告警", "desc": "SNMP、IPFIX、Prometheus 與 Grafana 儀表板。" },
-      { "title": "安全加固", "desc": "管理面收斂、服務最小化與設定稽核。" }
+      { "title": "Multi-WAN 負載平衡與備援", "desc": "雙線或多線 PCC 分流、Netwatch 偵測與自動容錯切換，減少單線故障造成的中斷。" },
+      { "title": "VLAN 網段與訪客隔離", "desc": "區分辦公內網、伺服器／NAS 與訪客 Wi-Fi，限制橫向存取與頻寬上限。" },
+      { "title": "WireGuard／Site-to-Site VPN", "desc": "總部與分點加密互連，以及遠端同仁安全存取內網資源。" },
+      { "title": "RouterOS 資安加固與稽核", "desc": "收斂管理面服務、最小權限防火牆策略、弱點盤點與 ISO 27001 觀點檢視。" },
+      { "title": "QoS 與頻寬治理", "desc": "針對視訊會議、ERP 與一般下載進行佇列分級，避免單一流量佔滿出口頻寬。" },
+      { "title": "CAPsMAN 與 v6 升 v7 遷移", "desc": "統一管理無線基地台設定，或規劃 RouterOS v6 至 v7 的平滑升級與回滾。" }
     ],
-    "archTitle": "參考架構：雙上游、雙核心的 ISP 骨幹",
-    "archDesc": "兩條上游透過 BGP 接入兩台核心路由器，核心之間以 OSPF 互連，並向下接入集中器與用戶。",
-    "toolEyebrow": "TOOL 02",
-    "toolTitle": "骨幹容量粗估",
-    "toolIntro": "輸入用戶數與方案頻寬，粗估尖峰需求與所需鏈路。這是規劃用的簡化模型，假設可自行調整，不代表實際保證。",
-    "subs": "用戶數",
-    "plan": "平均方案頻寬（Mbps）",
-    "conc": "尖峰同時使用率（%）",
-    "head": "預留餘裕（%）",
-    "link": "單一鏈路速率（Gbps）",
-    "util": "目標利用率上限（%）",
-    "outPeak": "估計尖峰需求",
-    "outRec": "建議上游總容量（含餘裕）",
-    "outLinks": "所需鏈路數（含 N+1 備援）",
-    "outFormula": "計算方式：用戶數 × 方案頻寬 × 同時使用率，乘上餘裕；鏈路數 = 建議容量 ÷（單條速率 × 目標利用率）進位，再加 1 條備援。",
-    "unitG": "Gbps",
-    "lawTitle": "法規提醒",
-    "law": "CGNAT、日誌留存等議題依主管機關規範與契約而定。我們可協助技術規劃，但不提供法律意見。"
+    "archTitle": "參考架構：雙線備援與三網段隔離",
+    "archDesc": "對外以雙線路進行分流與自動切換，核心路由器負責防火牆與 WireGuard VPN，對內切分為辦公、伺服器與訪客三個獨立 VLAN。",
+    "deliver": [
+      { "title": "拓樸與 IP／VLAN 規劃表", "desc": "清楚記錄線路、網段、閘道與防火牆區域規則，方便內部人員接手。" },
+      { "title": "可回滾的施作紀錄", "desc": "變更前匯出備份並於 Safe Mode 下執行，重大異動安排維護窗口。" },
+      { "title": "設定備份與驗收測試", "desc": "交付 RouterOS export 檔，並實際驗證斷線切換、VPN 連線與網段隔離。" }
+    ]
   },
-  "diagramIsp": {
-    "up1": "上游 A",
-    "up2": "上游 B",
-    "core1": "核心 1",
-    "core2": "核心 2",
-    "bras": "PPPoE 集中器",
-    "users": "用戶接入",
-    "fig": "ISP 骨幹參考架構：雙上游、雙核心、PPPoE 集中器"
+  "diagramEnt": {
+    "wan1": "線路 A",
+    "wan1Sub": "主要寬頻",
+    "wan2": "線路 B",
+    "wan2Sub": "備援／分流",
+    "core": "MikroTik 核心路由器",
+    "vlan1": "辦公內網",
+    "vlan1Sub": "員工",
+    "vlan2": "伺服器／NAS",
+    "vlan2Sub": "受控存取",
+    "vlan3": "訪客 Wi-Fi",
+    "vlan3Sub": "隔離限速",
+    "isoNote": "防火牆規則隔離各 VLAN 橫向流量",
+    "fig": "企業網路參考架構：雙線 Multi-WAN 備援、核心防火牆與 VPN、辦公／伺服器／訪客 VLAN 隔離"
   }
 }
