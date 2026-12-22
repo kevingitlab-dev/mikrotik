@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #0b1220;
+  --color-panel: #111b2e;
+  --color-panel2: #0e1626;
+  --color-line: #1e2a44;
+  --color-ink: #e6edf7;
+  --color-body: #b6c3d9;
+  --color-muted: #8ca0bd;
+  --color-accent: #4c9ae0;
+  --color-deep: #0f4c81;
+  --color-amber: #f59e0b;
+  --radius-DEFAULT: 4px;
+  --font-sans: 'Inter Variable', 'Noto Sans TC Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-body antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { @apply text-ink; }
+  :focus-visible { outline: 2px solid #4c9ae0; outline-offset: 2px; }
+  button { cursor: pointer; }
+  ::selection { background: #0f4c81; color: #fff; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-20 sm:py-28; }
+  .eyebrow { @apply font-mono text-xs font-medium uppercase tracking-[0.18em] text-amber; }
+  .h2 { @apply mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl; }
+  .lead { @apply mt-4 max-w-3xl text-base leading-relaxed text-body sm:text-lg; }
+  .panel { @apply rounded border border-line bg-panel; }
+  .tag { @apply inline-block rounded border border-line bg-panel2 px-2 py-0.5 font-mono text-xs text-accent; }
+  .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded px-5 py-3 text-sm font-semibold transition-colors; }
+  .btn-primary { @apply bg-accent text-canvas hover:bg-white; }
+  .btn-secondary { @apply border border-line bg-transparent text-ink hover:border-accent hover:text-accent; }
+  .field { @apply w-full rounded border border-line bg-panel2 px-3 py-2.5 text-sm text-ink placeholder:text-muted; }
+  .rule { @apply border-t border-line; }
+}
+
+.grid-bg {
+  background-color: #0b1220;
+  background-image:
+    linear-gradient(to right, rgba(76, 154, 224, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(76, 154, 224, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.diagram text { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; fill: #e6edf7; }
+.diagram .sub { fill: #8ca0bd; }
+.diagram .amber { fill: #f59e0b; }
+.diagram .node { fill: #111b2e; stroke: #2b3d62; stroke-width: 1.5; }
+.diagram .node-key { fill: #0e1626; stroke: #f59e0b; stroke-width: 1.5; }
+.diagram .fabric { stroke: #4c9ae0; stroke-width: 1.5; fill: none; }
+.diagram .flow { stroke: #f59e0b; stroke-width: 2; stroke-dasharray: 2 14; stroke-linecap: round; fill: none; animation: flow 1.4s linear infinite; }
+.diagram .office { stroke: #5f7396; stroke-width: 1.5; stroke-dasharray: 3 5; fill: none; }
+@keyframes flow { to { stroke-dashoffset: -32; } }
+
+.term { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; }
+.term .c { color: #8ca0bd; }
+.term .k { color: #4c9ae0; }
+.term .v { color: #f59e0b; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(180deg); }
+
+.toast { transition: opacity 0.2s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .diagram .flow { stroke-dasharray: none; opacity: 0.5; }
+}

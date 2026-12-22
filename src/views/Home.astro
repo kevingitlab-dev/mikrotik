@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import FabricDiagram from '../components/FabricDiagram.astro';
+import PfcSnippet from '../components/PfcSnippet.astro';
+import Credentials from '../components/Credentials.astro';
+import Process from '../components/Process.astro';
+import Estimator from '../components/Estimator.astro';
+import Faq from '../components/Faq.astro';
+import { getDict, path, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = getDict(lang);
+const principleIcons = ['file', 'gauge', 'undo'];
+const lines = [
+  { key: 'ai' as const, icon: 'cpu', href: path(lang, 'ai-cluster'), preset: 'ai' },
+  { key: 'isp' as const, icon: 'route', href: path(lang, 'isp'), preset: 'isp' },
+];
+---
+<Base lang={lang} page="home" redirect>
+  <section class="grid-bg border-b border-line">
+    <div class="container-x grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.05fr_1fr]">
+      <div>
+        <p class="inline-block rounded border border-amber/50 px-3 py-1.5 font-mono text-[11px] font-medium tracking-wider text-amber sm:text-xs">{d.hero.badge}</p>
+        <h1 class="mt-6 text-4xl font-bold leading-[1.15] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">{d.hero.title}</h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed sm:text-lg">{d.hero.subtitle}</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href={path(lang, 'ai-cluster', 'planner')} class="btn btn-primary">{d.hero.cta1}<Icon name="arrow" class="h-4 w-4" /></a>
+          <a href={path(lang, 'isp')} class="btn btn-secondary">{d.hero.cta2}</a>
+        </div>
+      </div>
+      <div class="min-w-0">
+        <FabricDiagram lang={lang} />
+        <p class="mt-3 text-xs text-muted">{d.common.refArch}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-x">
+      <p class="eyebrow">{d.lines.eyebrow}</p>
+      <h2 class="h2">{d.lines.title}</h2>
+      <p class="lead">{d.lines.intro}</p>
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        {lines.map((l) => {
+          const x = d.lines[l.key];
+          return (
+            <article class="panel flex flex-col p-6 sm:p-8">
+              <div class="flex items-center justify-between">
+                <span class="flex h-11 w-11 items-center justify-center rounded border border-line bg-panel2 text-accent"><Icon name={l.icon} class="h-6 w-6" /></span>
+                <span class="font-mono text-xs text-amber">{x.tag}</span>
+              </div>
+              <h3 class="mt-6 text-2xl font-bold leading-snug text-ink">{x.title}</h3>
+              <p class="mt-3 leading-relaxed">{x.desc}</p>
+              <ul class="mt-6 space-y-2.5 text-sm">
+                {x.points.map((pt) => <li class="flex gap-3"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span>{pt}</span></li>)}
+              </ul>
+              <a href={l.href} class="btn btn-secondary mt-8 w-full justify-between sm:w-auto sm:self-start">{d.lines.more}<Icon name="arrow" class="h-4 w-4" /></a>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="section border-t border-line bg-panel2">
+    <div class="container-x">
+      <p class="eyebrow">{d.principles.eyebrow}</p>
+      <h2 class="h2">{d.principles.title}</h2>
+      <ul class="mt-12 grid gap-px overflow-hidden rounded border border-line bg-line md:grid-cols-3">
+        {d.principles.items.map((it, i) => (
+          <li class="bg-panel2 p-6 sm:p-8">
+            <span class="text-accent"><Icon name={principleIcons[i]} class="h-7 w-7" /></span>
+            <h3 class="mt-5 text-lg font-semibold text-ink">{it.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{it.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-x grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
+      <div>
+        <p class="eyebrow">{d.snippet.eyebrow}</p>
+        <h2 class="h2">{d.snippet.title}</h2>
+        <p class="lead">{d.snippet.desc}</p>
+        <a href={path(lang, 'ai-cluster')} class="btn btn-secondary mt-8">{d.lines.more}<Icon name="arrow" class="h-4 w-4" /></a>
+      </div>
+      <PfcSnippet lang={lang} />
+    </div>
+  </section>
+
+  <Credentials lang={lang} />
+  <Process lang={lang} />
+  <Estimator lang={lang} />
+  <Faq lang={lang} />
+</Base>

@@ -1,0 +1,59 @@
+---
+import { path, type Lang, getDict } from '../i18n';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; page: 'home' | 'ai' | 'isp' }
+const { lang, page } = Astro.props;
+const d = getDict(lang);
+const pageSlug = page === 'home' ? '' : page === 'ai' ? 'ai-cluster' : 'isp';
+const links = [
+  { href: path(lang, 'ai-cluster'), label: d.nav.ai, current: page === 'ai' },
+  { href: path(lang, 'isp'), label: d.nav.isp, current: page === 'isp' },
+  { href: path(lang, '', 'method'), label: d.nav.method, current: false },
+  { href: path(lang, '', 'about'), label: d.nav.about, current: false },
+  { href: path(lang, '', 'faq'), label: d.nav.faq, current: false },
+];
+const toggle = [
+  { l: 'zh-TW' as Lang, label: '繁中', name: '繁體中文' },
+  { l: 'en' as Lang, label: 'EN', name: 'English' },
+];
+const contactHref = path(lang, '', 'contact');
+---
+<header class="sticky top-0 z-40 border-b border-line bg-canvas">
+  <div class="container-x flex h-16 items-center justify-between gap-4">
+    <a href={path(lang)} class="flex min-w-0 items-center gap-2.5" aria-label={d.brand}>
+      <svg class="h-7 w-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="#0F4C81"/><circle cx="9" cy="22" r="2.5" fill="#fff"/><circle cx="16" cy="9" r="2.5" fill="#fff"/><circle cx="23" cy="22" r="2.5" fill="#F59E0B"/><path d="M9 22 16 9l7 13M9 22h14" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="truncate whitespace-nowrap text-sm font-bold text-ink sm:text-base">{d.brand}</span>
+    </a>
+    <nav class="hidden items-center gap-5 xl:flex" aria-label={d.nav.main}>
+      {links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined} class:list={['whitespace-nowrap text-sm font-medium hover:text-accent', l.current ? 'text-accent' : 'text-body']}>{l.label}</a>)}
+    </nav>
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:block" role="group" aria-label={d.common.langSwitch}>
+        <div class="inline-flex overflow-hidden rounded border border-line">
+          {toggle.map((t) => (
+            <a href={path(t.l, pageSlug)} hreflang={t.l} lang={t.l} data-set-lang={t.l} aria-label={t.name} aria-current={t.l === lang ? 'true' : undefined}
+               class:list={['whitespace-nowrap px-3 py-1.5 font-mono text-xs font-medium', t.l === lang ? 'bg-accent text-canvas' : 'text-body hover:text-accent']}>{t.label}</a>
+          ))}
+        </div>
+      </div>
+      <a href={contactHref} class="btn btn-primary hidden md:inline-flex">{d.nav.cta}</a>
+      <button id="menu-btn" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded border border-line text-ink xl:hidden" aria-expanded="false" aria-controls="drawer" aria-label={d.nav.open} data-open-label={d.nav.open} data-close-label={d.nav.close}>
+        <span data-icon-open><Icon name="menu" /></span><span data-icon-close class="hidden"><Icon name="x" /></span>
+      </button>
+    </div>
+  </div>
+  <div id="drawer" class="hidden border-t border-line bg-canvas xl:hidden">
+    <nav class="container-x flex flex-col py-2" aria-label={d.nav.main}>
+      {links.map((l) => <a href={l.href} class="border-b border-line py-3 text-base font-medium text-ink">{l.label}</a>)}
+    </nav>
+    <div class="container-x flex items-center justify-between gap-3 py-4">
+      <div class="inline-flex overflow-hidden rounded border border-line" role="group" aria-label={d.common.langSwitch}>
+        {toggle.map((t) => (
+          <a href={path(t.l, pageSlug)} hreflang={t.l} lang={t.l} data-set-lang={t.l} aria-label={t.name} aria-current={t.l === lang ? 'true' : undefined}
+             class:list={['whitespace-nowrap px-3 py-2 font-mono text-xs font-medium', t.l === lang ? 'bg-accent text-canvas' : 'text-body']}>{t.label}</a>
+        ))}
+      </div>
+      <a href={contactHref} class="btn btn-primary">{d.nav.cta}</a>
+    </div>
+  </div>
+</header>

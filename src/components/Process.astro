@@ -1,0 +1,23 @@
+---
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = getDict(lang);
+---
+<section id="process" class="section border-t border-line bg-panel2">
+  <div class="container-x">
+    <p class="eyebrow">{d.process.eyebrow}</p>
+    <h2 class="h2">{d.process.title}</h2>
+    <ol class="mt-12 grid gap-8 lg:grid-cols-5 lg:gap-6">
+      {d.process.steps.map((s, i) => (
+        <li class="relative flex gap-4 lg:block">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent bg-canvas font-mono text-sm font-bold text-accent">0{i + 1}</span>
+          <div class="lg:mt-5">
+            <h3 class="font-semibold text-ink">{s.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed">{s.desc}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

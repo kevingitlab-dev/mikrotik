@@ -1,172 +1,143 @@
 {
-  "meta": {
-    "title": "MikroTik Professional Service Team | Enterprise Network Architecture, Hardening and High Availability",
-    "description": "MikroTik Certified Consultant team delivering RouterOS v6/v7 enterprise architecture, multi-site WireGuard/IPsec VPN, BGP/OSPF, multi-WAN load balancing and security hardening, with full documentation.",
-    "ogTitle": "MikroTik Professional Service Team",
-    "locale": "en_US"
-  },
+  "lang": "en",
+  "ogLocale": "en_US",
   "brand": "MikroTik Professional Service Team",
   "common": {
     "skip": "Skip to main content",
-    "toTop": "Back to top",
-    "tunnel": "Encrypted tunnel"
+    "source": "Source",
+    "mikrotikDoc": "MikroTik RouterOS manual: NVIDIA DGX Spark clusters",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFail": "Copy failed; please select the text manually",
+    "refArch": "Reference architecture (not a client deployment)",
+    "officialNote": "Settings below are condensed from MikroTik's official example. Confirm port names, version and values on the device.",
+    "langSwitch": "Language switch"
+  },
+  "meta": {
+    "home": {
+      "title": "MikroTik Professional Service Team | ISP Backbone and AI Cluster RoCE Networking",
+      "desc": "MikroTik Certified Consultant. BGP/OSPF backbones for small and mid-size ISPs, and 100G/200G/400G RoCEv2 lossless Ethernet (PFC/ECN) for on-prem LLM clusters, with acceptance tests."
+    },
+    "ai": {
+      "title": "AI Cluster RoCE Network | CRS504 / CRS804 / PFC / ECN Design and Validation | MikroTik Professional Service Team",
+      "desc": "Switch selection, PFC/ECN/DSCP configuration and ib_write_bw acceptance for on-prem LLM clusters. Includes a cluster planner and config generator based on MikroTik's official documentation."
+    },
+    "isp": {
+      "title": "Small and Mid-size ISP Backbone and Access | BGP / OSPF / PPPoE | MikroTik Professional Service Team",
+      "desc": "BGP peering, OSPF backbone, PPPoE access, IPv6 and monitoring design for small and mid-size ISPs and WISPs, with a capacity estimator."
+    }
   },
   "nav": {
-    "about": "About",
-    "services": "Services",
-    "cases": "Architectures",
-    "comparison": "Comparison",
-    "process": "Process",
+    "ai": "AI Cluster Network",
+    "isp": "ISP Backbone",
+    "method": "Method",
+    "about": "Credentials",
     "faq": "FAQ",
     "cta": "Free Architecture Consult",
-    "menuOpen": "Open menu",
-    "menuClose": "Close menu",
-    "mainNav": "Main navigation",
-    "lang": "Language switch"
+    "open": "Open menu",
+    "close": "Close menu",
+    "main": "Main navigation"
   },
   "hero": {
-    "badge": "MIKROTIK CERTIFIED CONSULTANT · ROUTEROS v6 / v7",
-    "title": "Enterprise MikroTik architecture, security hardening and high-availability network engineering",
-    "subtitle": "From multi-site WireGuard backbones and BGP/OSPF routing to firewall audits, we deliver rollback-safe, acceptance-tested work with full documentation, so your network stays maintainable for years.",
-    "cta1": "Start Assessment",
-    "cta2": "Browse Services",
-    "stat1": "RouterOS versions",
-    "stat2": "Handover",
-    "stat2v": "Export backups and topology docs",
-    "stat3": "Delivery",
-    "stat3v": "Remote / on-site",
-    "diagramLabel": "Core network architecture diagram: multi-WAN, firewall, core routing and WireGuard mesh VPN",
-    "wan": "Multi-WAN",
-    "firewall": "Firewall",
-    "core": "Core routing",
-    "lan": "LAN VLANs",
-    "branch": "Branch",
-    "mesh": "WireGuard mesh"
+    "badge": "MIKROTIK CERTIFIED CONSULTANT · ROUTEROS v7 · ROCEv2 / PFC / ECN",
+    "title": "From ISP backbone to GPU cluster: networks you can verify, built on MikroTik",
+    "subtitle": "BGP/OSPF backbones and hardening on RouterOS v7, plus 100G to 400G RoCEv2 lossless Ethernet. Every configuration ships with acceptance tests, every technical claim with a source.",
+    "cta1": "Plan my AI cluster network",
+    "cta2": "See ISP backbone services",
+    "fig": "Reference architecture: 4-node AI cluster on a CRS804 switch, showing RoCEv2 traffic classes with PFC/ECN"
+  },
+  "diagram": {
+    "unit": "Compute node",
+    "switch": "CRS804",
+    "office": "Office network",
+    "mgmt": "Management and downloads",
+    "fabric": "Cluster fabric",
+    "link": "200G per node"
+  },
+  "lines": {
+    "eyebrow": "PRODUCT LINES",
+    "title": "Two Focused Product Lines",
+    "intro": "What they share: measure first, tune second, and accept against reproducible tests.",
+    "more": "Learn more",
+    "ai": {
+      "tag": "LINE 01",
+      "title": "On-prem LLM cluster network (RoCEv2)",
+      "desc": "100G or 200G switched fabrics for small clusters of DGX Spark class desktop AI systems.",
+      "points": [
+        "Switch selection: CRS504, CRS520, CRS804, CRS812",
+        "PFC, ECN, DSCP mapping, jumbo frames and FEC",
+        "Node-side QoS and NCCL traffic marking",
+        "ib_write_bw stress tests and counter-based acceptance"
+      ]
+    },
+    "isp": {
+      "tag": "LINE 02",
+      "title": "Small and mid-size ISP / WISP backbone and access",
+      "desc": "Stable, scalable, observable backbones and subscriber access for local ISPs and WISPs.",
+      "points": [
+        "BGP peering, route filtering and multi-homing",
+        "OSPF backbone and PPPoE access concentration",
+        "IPv6 dual stack and bandwidth management",
+        "SNMP, IPFIX and alerting"
+      ]
+    }
+  },
+  "principles": {
+    "eyebrow": "METHOD",
+    "title": "Engineering Principles",
+    "items": [
+      { "title": "Every claim has a source", "desc": "When we cite vendor features or numbers, we name the document and version. Numbers we have not measured are not published." },
+      { "title": "Measure, then tune", "desc": "Baselines from ib_write_bw, counters and packet captures come first; parameters change after, not by habit." },
+      { "title": "Every change can roll back", "desc": "Export and binary backup before changes, Safe Mode during work, and rollback steps prepared in advance." }
+    ]
+  },
+  "snippet": {
+    "eyebrow": "REFERENCE CONFIG",
+    "title": "RoCEv2 lossless queueing: switch-side example",
+    "desc": "RoCEv2 data maps to traffic class 3 with PFC and ECN enabled. Excerpt from MikroTik's official CRS804 example.",
+    "caption": "RouterOS v7.26 · CRS804-4DDQ-hRM · 4 nodes × 200 Gbit/s",
+    "note": "In MikroTik's own test environment, with bulk RDMA transfers running at the same time, text generation kept about 95% of its speed for one user and about 90% for eight users, with no bulk packets lost. These are MikroTik's results, not this team's."
   },
   "about": {
-    "eyebrow": "ABOUT",
-    "title": "Team Expertise and International Certifications",
-    "intro": "The team holds MikroTik Certified Consultant, MTCNA, MTCRE, ISO 27001:2022 LA, Google Cybersecurity and Fortinet FCP-NS credentials. Routing engineering and security audit experience under one roof means design, deployment and compliance paperwork arrive together.",
-    "certTitle": "Certifications and credentials",
+    "eyebrow": "CREDENTIALS",
+    "title": "Team Credentials",
+    "intro": "MikroTik Certified Consultant, MTCNA, MTCRE, ISO 27001:2022 LA, Google Cybersecurity and Fortinet FCP-NS. Routing engineering and security audit experience lets design, deployment and documentation arrive together.",
     "certs": [
-      { "name": "MikroTik Certified Network Associate" },
-      { "name": "MikroTik Certified Routing Engineer" },
-      { "name": "ISC2 Certified in Cybersecurity" },
-      { "name": "Fortinet Certified Professional, Network Security" },
-      { "name": "Google Cybersecurity Certificate" }
-    ],
-    "valuesTitle": "Three core values",
-    "values": [
-      { "title": "Targeted fixes", "desc": "We pin down the real bottleneck in outages, bandwidth, access control and compliance first, then propose only the architecture you need." },
-      { "title": "Cost efficiency", "desc": "MikroTik hardware and RouterOS licensing replace costly closed platforms, cutting purchase and license cost in common enterprise scenarios." },
-      { "title": "Long-term partner", "desc": "Config backups, change logs and remote support after handover; the same engineers handle upgrades and new sites." }
-    ]
-  },
-  "services": {
-    "eyebrow": "SERVICES",
-    "title": "Professional Technical Services",
-    "intro": "Three flagship services cover most enterprise needs. The advanced items can be taken on individually or combined to fit your environment.",
-    "flagshipTitle": "Flagship services",
-    "advancedTitle": "Advanced technical services",
-    "consult": "Consult on this",
-    "flagship": [
-      { "title": "HQ and multi-site Hub & Spoke architecture", "desc": "Addressing, routing and redundancy planned so HQ and branches interconnect under one policy, with centralized management and monitoring." },
-      { "title": "RouterOS security hardening and audit", "desc": "Firewall rule cleanup, management plane restriction, service minimization and configuration audit with records mappable to ISO 27001." },
-      { "title": "High-performance WireGuard VPN", "desc": "Low-latency site-to-site and remote-worker access over WireGuard, including key rotation and scoped access control." }
-    ],
-    "advanced": [
-      { "title": "VPN deployment", "desc": "IPsec, WireGuard, L2TP and SSTP selected and tuned per scenario." },
-      { "title": "BGP/OSPF dynamic routing", "desc": "Multi-area OSPF, BGP peering and route filtering for multi-homing and ISP interconnects." },
-      { "title": "QoS Queue Tree bandwidth governance", "desc": "Tiered limits by department, application and time of day to protect critical service latency." },
-      { "title": "Multi-WAN load balancing and failover", "desc": "PCC load sharing with Netwatch detection and automatic switchover." },
-      { "title": "WISP/ISP core backbone", "desc": "PPPoE concentration, backbone routing and per-subscriber bandwidth management." },
-      { "title": "CAPsMAN wireless integration", "desc": "Centralized AP provisioning, roaming and SSID-to-VLAN mapping." },
-      { "title": "Network security health check", "desc": "Inventory of exposed services, weaknesses and rule conflicts, with a prioritized remediation list." }
-    ]
-  },
-  "cases": {
-    "eyebrow": "ARCHITECTURE",
-    "title": "SMB Architecture Examples",
-    "intro": "Three typical architectures we build often. Actual designs depend on site count, uplinks and compliance requirements.",
-    "challenge": "Challenge",
-    "solution": "Architecture",
-    "benefit": "Expected outcome",
-    "items": [
-      {
-        "tag": "CASE 01",
-        "title": "Encrypted multi-site enterprise backbone",
-        "subtitle": "Site-to-Site IPsec / WireGuard",
-        "challenge": "Branches connect over fixed or dynamic IPs, manual VPN upkeep is error-prone, and remote staff reach internal systems without a consistent policy.",
-        "solution": "The HQ core router acts as hub. Branches A and B connect via WireGuard or IPsec tunnels, OSPF or static routes sync subnets automatically, and remote workers join as separate peers with restricted reach.",
-        "benefit": "A new site is a copy of a standard template. Tunnel failures recover quickly through monitoring and route backup, and all inter-site traffic is encrypted.",
-        "svg": { "hq": "HQ Core Router", "a": "Branch A", "b": "Branch B", "remote": "Remote Work", "routing": "OSPF routing", "internet": "Internet" }
-      },
-      {
-        "tag": "CASE 02",
-        "title": "Mall / enterprise public Wi-Fi with VLAN isolation",
-        "subtitle": "Hotspot + Guest Isolation",
-        "challenge": "Guests share a subnet with internal devices, creating lateral-movement risk. Public Wi-Fi has no authentication or rate limit and degrades the business network.",
-        "solution": "VLANs separate corporate and guest segments. The guest VLAN runs a Hotspot portal login, the firewall blocks guest access to internal ranges, and queues cap per-user bandwidth.",
-        "benefit": "Guest and business traffic are fully isolated, authentication records are kept, and a few heavy users can no longer saturate the link.",
-        "svg": { "internet": "Internet", "gateway": "Gateway router", "corp": "Corporate VLAN 10", "guest": "Guest VLAN 20", "portal": "Hotspot login", "limit": "Rate limit", "isolation": "Isolation" }
-      },
-      {
-        "tag": "CASE 03",
-        "title": "Multi-line load balancing with automatic failover",
-        "subtitle": "Dual-WAN PCC + Failover",
-        "challenge": "A single line failure halts the business, and two lines cannot be used together, so public services and staff browsing compete at peak hours.",
-        "solution": "ISP 1 and ISP 2 run concurrently and PCC distributes traffic per connection. Netwatch probes each gateway, adjusts routes on failure and fails back on recovery.",
-        "benefit": "Both links carry traffic at once. When one fails, users barely notice the switch, and events are logged.",
-        "svg": { "isp1": "ISP 1", "isp2": "ISP 2", "router": "MikroTik Router", "pcc": "PCC split policy", "netwatch": "Netwatch probe", "lan": "LAN" }
-      }
-    ]
-  },
-  "comparison": {
-    "eyebrow": "COMPARISON",
-    "title": "Why Choose Us",
-    "intro": "A side-by-side look at the three usual options for an enterprise network project.",
-    "criteria": "Criteria",
-    "ours": "Our team",
-    "si": "Traditional SI vendor",
-    "freelance": "Typical freelancer",
-    "recommended": "Recommended",
-    "rows": [
-      { "label": "Technical depth", "ours": "MikroTik certified consultants across routing, VPN and security audit", "si": "Multi-vendor integration; MikroTik often subcontracted or basic-only", "freelance": "Depends on the individual" },
-      { "label": "Customization", "ours": "Scenario-based design with scripts and standard templates", "si": "Mostly fixed packages; changes mean a new quote", "freelance": "Flexible, but no standard process" },
-      { "label": "Adoption cost", "ours": "MikroTik lowers hardware and license cost; clear quotes", "si": "Includes PM and channel fees, so higher", "freelance": "Low quote; maintenance risk is yours" },
-      { "label": "Long-term support", "ours": "Documentation, backups and remote support; maintenance plans available", "si": "Maintenance contracts, but slower response paths", "freelance": "Subject to personal availability" },
-      { "label": "Security compliance", "ours": "ISO 27001:2022 LA background; maps to audit requirements", "si": "Compliance experience, not always RouterOS-fluent", "freelance": "Usually no compliance documents" }
+      "MikroTik Certified Network Associate",
+      "MikroTik Certified Routing Engineer",
+      "ISC2 Certified in Cybersecurity",
+      "Fortinet Certified Professional, Network Security",
+      "Google Cybersecurity Certificate"
     ]
   },
   "process": {
     "eyebrow": "PROCESS",
     "title": "Standard Service Process",
-    "intro": "Every stage has defined deliverables, and we back up before every change so you can roll back.",
     "steps": [
-      { "title": "Requirements consult", "desc": "Understand current state, pain points and budget; sign an NDA before sharing details." },
-      { "title": "Architecture analysis", "desc": "Review devices, uplinks and configs, then present topology and risk assessment." },
-      { "title": "Proposal and quote", "desc": "Phased plan, schedule and fixed-scope quotation." },
+      { "title": "Requirements consult", "desc": "Understand workload, scale, budget and schedule; sign an NDA." },
+      { "title": "Architecture analysis", "desc": "Inventory devices and links, then present topology, capacity and risk assessment." },
+      { "title": "Proposal and quote", "desc": "Phased plan, bill of materials and fixed-scope quotation." },
       { "title": "Remote / on-site work", "desc": "Work in a maintenance window, protected by Safe Mode and Export backups." },
-      { "title": "Stress acceptance and documents", "desc": "Load and failover tests, then handover of topology and config documents." }
+      { "title": "Stress acceptance and handover", "desc": "Load and failover tests, then handover of topology and configuration documents." }
     ]
   },
   "est": {
     "eyebrow": "CONTACT",
     "title": "Architecture Assessment and Quick Consult",
-    "intro": "Fill in the details and a technical consult summary is generated live on the right. No sign-up: copy it, email it, or continue on Telegram or the full form.",
+    "intro": "Fill in the form and a technical summary appears live on the right. Copy it, email it, or continue on Telegram or the full form.",
     "typeLabel": "Requirement type (multi-select)",
     "types": {
+      "ai": "AI cluster network (RoCE)",
+      "isp": "ISP / WISP backbone",
+      "bgp": "BGP / OSPF routing",
       "vpn": "Multi-site VPN",
-      "security": "Security hardening",
-      "lb": "Load balancing",
-      "wisp": "WISP/BGP",
-      "capsman": "CAPsMAN",
+      "security": "Security hardening and audit",
       "migrate": "v6 to v7 migration"
     },
-    "scaleLabel": "Sites / device scale",
-    "scale": ["Single site (1-10 devices)", "2-5 sites", "6-20 sites", "More than 20 sites"],
+    "scaleLabel": "Scale",
+    "scale": ["One site, or 2-4 nodes", "5-16 nodes, or 2-5 sites", "17+ nodes, or 6+ sites", "Still evaluating"],
     "envLabel": "Current environment",
-    "envPlaceholder": "e.g. HQ plus 3 branches, currently RB4011, fiber with 4G backup, need...",
+    "envPlaceholder": "e.g. 4 DGX Spark units, 200G interconnect planned, plus a NAS; no switch yet...",
     "timelineLabel": "Desired timeline",
     "timeline": ["Within 1 week", "2-4 weeks", "1-3 months", "Still evaluating"],
     "nameLabel": "Name / company",
@@ -183,31 +154,153 @@
     "needType": "Select at least one requirement type to generate a summary.",
     "copy": "Copy summary",
     "copied": "Summary copied to clipboard",
-    "copyFail": "Copy failed; please select the text manually",
     "email": "Send by Email",
     "telegram": "Open Telegram",
     "form": "Open full Google Form",
     "mailSubject": "MikroTik architecture consult request",
-    "channelsTitle": "Ways to send",
+    "channels": "Ways to send",
     "noBackend": "Nothing is uploaded from this page; your input stays in your browser."
   },
   "faq": {
     "eyebrow": "FAQ",
-    "title": "Enterprise FAQ",
+    "title": "Frequently Asked Questions",
     "items": [
-      { "q": "Can we sign an NDA before work starts?", "a": "Yes. We can sign an NDA at first contact, before you share device configs or topology. Data is used only for your project and handled per the agreement after closure." },
-      { "q": "How do you avoid downtime and keep changes reversible during remote work?", "a": "We run /export and a binary backup before changes, use Safe Mode so a dropped session reverts automatically, schedule major changes in a maintenance window and prepare rollback scripts in advance." },
-      { "q": "Should we upgrade RouterOS v6 to v7, and how is it assessed?", "a": "We check feature compatibility (BGP and OSPF syntax, WireGuard), hardware memory and existing scripts. We validate in a test environment and give a phased upgrade plan, keeping a stable v6 release where needed." },
-      { "q": "What hardware should we buy?", "a": "Sizing follows bandwidth, encryption throughput and connection count: for example hAP for small sites, RB5009 or CCR for the core. We give model recommendations and spare planning; you can buy yourself or have us help." },
-      { "q": "How is the network maintained after handover?", "a": "Handover includes config backups, topology diagrams and runbooks. An annual maintenance plan covers remote troubleshooting, firmware updates and periodic backup checks." }
+      { "q": "Does RoCEv2 always need PFC?", "a": "No. In MikroTik's official example, a 100G network that carries only the cluster's inference traffic needs no flow control, only jumbo frames and FEC. When the network also carries bulk transfers, or on a CRS804 at 200G, the official example uses PFC with ECN. We decide from your traffic pattern and verify with tests." },
+      { "q": "How large an AI cluster can MikroTik switches handle?", "a": "The official example covers a 4-node cluster. By specification a CRS804 connects up to 8 nodes at 200G using breakout cables, and a CRS520 connects 16 nodes at 100G. Large multi-tier GPU data centers are outside what we currently take on, and we say so up front." },
+      { "q": "Can we sign an NDA?", "a": "Yes. We can sign at first contact, before you share topology or device configs." },
+      { "q": "How do you avoid downtime and keep changes reversible?", "a": "We run /export and a binary backup first, use Safe Mode so a dropped session reverts automatically, schedule major changes in a maintenance window and prepare rollback scripts in advance." },
+      { "q": "How is the network maintained after handover?", "a": "Handover includes config backups, topology diagrams and acceptance records. A maintenance plan covers remote troubleshooting, firmware updates and backup checks." }
     ]
   },
   "footer": {
-    "about": "Enterprise network architecture, security and operations focused on MikroTik RouterOS.",
+    "about": "ISP backbone and AI cluster network engineering focused on MikroTik RouterOS.",
     "links": "Quick links",
     "contact": "Contact",
     "copy": "© {year} MikroTik Professional Service Team. All rights reserved.",
     "copyEmail": "Copy Email",
     "emailCopied": "Email copied"
+  },
+  "ai": {
+    "eyebrow": "AI CLUSTER NETWORK",
+    "title": "RoCEv2 Networking for On-prem LLM Clusters",
+    "subtitle": "From switch selection to stress-test acceptance: 100G / 200G switched fabrics for small clusters of DGX Spark class desktop AI systems.",
+    "cta": "Plan my cluster",
+    "cta2": "Jump to planner",
+    "scopeTitle": "Scope and Boundaries",
+    "scope": [
+      "Fits: small on-prem clusters of 2 to 16 nodes on a single-switch star topology.",
+      "We take on: switch selection, configuration, node-side QoS, acceptance testing and troubleshooting.",
+      "We do not take on: large multi-tier Leaf-Spine GPU data centers. If your need exceeds this, we say so."
+    ],
+    "whyTitle": "Why the Network Decides Cluster Performance",
+    "why": [
+      { "title": "RoCEv2 is sensitive to loss", "desc": "When several nodes send bulk data to one node at once, a switch without flow control drops packets. RoCEv2 can recover them, but transfers slow down sharply." },
+      { "title": "PFC pauses one class only", "desc": "Priority-based Flow Control pauses the senders of a single traffic class and leaves other classes alone, keeping inference traffic lossless." },
+      { "title": "ECN slows senders first", "desc": "The switch marks packets with ECN as the queue grows, so senders slow down before a PFC pause is needed. Queues stay short and latency low." }
+    ],
+    "classesTitle": "Traffic Class Mapping",
+    "classes": {
+      "head": ["Traffic", "DSCP", "IP traffic class", "Switch class", "Node priority"],
+      "rows": [
+        ["RoCEv2 data", "26", "106", "3", "3"],
+        ["Congestion notification (CNP)", "48", "192", "6", "6"],
+        ["Other traffic", "0", "0", "default", "0"]
+      ]
+    },
+    "archTitle": "Reference architecture: 4 nodes × 200 Gbit/s",
+    "archDesc": "The cluster fabric is separate from the office network. The switch carries only node-to-node traffic; management, downloads and user access use another network.",
+    "plannerEyebrow": "TOOL 01",
+    "plannerTitle": "Cluster Planner",
+    "plannerIntro": "Enter node count and link speed to get a switch recommendation, cable list and flow-control advice. The logic follows the switch table in MikroTik's official documentation.",
+    "genTitle": "Switch Config Generator",
+    "genDesc": "A RouterOS config draft based on your choices, ready to copy.",
+    "acceptTitle": "Acceptance Checklist",
+    "acceptIntro": "Every step has a command and an expected result, and handover includes the captured output.",
+    "accept": [
+      { "title": "Link speed", "cmd": "/interface/ethernet/monitor qsfp56-dd-1-1 once", "expect": "status: link-ok, rate: 200Gbps (CRS804)" },
+      { "title": "Hardware offload", "cmd": "/interface/bridge/port/print", "expect": "All four bridge ports carry the H (hardware offloaded) flag" },
+      { "title": "Jumbo frame path", "cmd": "ping -c 3 -M do -s 8972 192.168.100.22", "expect": "Passes for every node pair, on both interfaces" },
+      { "title": "Node-side QoS", "cmd": "mlnx_qos -i enp1s0f0np0", "expect": "Priority trust state: dscp; PFC 0 0 0 1 0 0 0 0" },
+      { "title": "PFC under congestion", "cmd": "/interface/ethernet/print stats where name~\"qsfp56-dd-.-1\"", "expect": "tx-pause grows on sender ports; tx-drop-queue3-packet stays 0" },
+      { "title": "ECN marking", "cmd": "cat /sys/class/infiniband/rocep1s0f0/ports/1/hw_counters/np_ecn_marked_roce_packets", "expect": "Counter grows during the congestion test" }
+    ],
+    "deliverTitle": "Deliverables",
+    "deliver": ["Topology diagram and cable label table", "Switch export and node-side configuration", "Captured acceptance command output", "Troubleshooting runbook"]
+  },
+  "planner": {
+    "nodes": "Number of nodes",
+    "speed": "Speed per node",
+    "reserve": "Extra ports (storage, uplink, etc.)",
+    "shared": "Network also carries bulk transfers (file copies, storage traffic)",
+    "result": "Recommendation",
+    "switch": "Switch",
+    "links": "Links required",
+    "cables": "Cables",
+    "flow": "Flow control",
+    "notes": "Notes",
+    "s504": "CRS504-4XQ-IN (4 × 100G QSFP28)",
+    "s520": "CRS520-4XS-16XQ-RM (16 × 100G QSFP28)",
+    "s804": "CRS804-4DDQ-hRM (4 × 400G QSFP56-DD)",
+    "s804b": "CRS804-4DDQ-hRM with 400G to 2 × 200G breakout cables",
+    "s812": "CRS812-8DS-2DQ-2DDQ-RM is an alternative for 6 links (2 × 400G plus 2 × 200G)",
+    "multi": "Beyond the single-switch examples. A multi-switch design is needed; please contact us.",
+    "cable100": "{n} × 100G QSFP28 DAC (e.g. MikroTik XQ+DA0001 1 m, XQ+DA0003 3 m)",
+    "cable200": "{n} × 200G QSFP56 DAC (200GBASE-CR4)",
+    "cableBreak": "{b} × 400G QSFP56-DD to 2 × 200G QSFP56 breakout cables, plus {d} × 200G QSFP56 DAC",
+    "flowNone": "Not needed. A 100G network carrying only cluster inference traffic works with jumbo frames and FEC.",
+    "flowPfc": "PFC (traffic class 3) with ECN is recommended. Official example: pause threshold 10%, resume threshold 5%.",
+    "flowPfc504": "With bulk traffic on the network, PFC is recommended. On the CRS504 keep the pause threshold at 25% or less (no dynamic buffers).",
+    "noteMtu": "Use jumbo frames: node MTU 9000, switch l2mtu 9500.",
+    "noteFec": "On 100G ports set fec-mode=fec91.",
+    "noteTwoIf": "Each node's QSFP port exposes two network interfaces; a 200G link needs the application to use both.",
+    "noteSource": "Based on MikroTik's official switch table; confirm on real hardware.",
+    "gen504": "# CRS504: hardware-offloaded bridge, jumbo frames and RS-FEC",
+    "gen804": "# CRS804: bridge, jumbo frames, PFC and ECN",
+    "genBreak": "# With breakout cables, port names and settings differ; we confirm them on the device during the consult.",
+    "genOther": "# For this model see the official documentation for port names, or we generate it during the consult.",
+    "unitHead": "# Node side (each unit): trust DSCP, PFC on priority 3, disable 802.3x pause",
+    "dl": "Jump to config generator"
+  },
+  "isp": {
+    "eyebrow": "ISP BACKBONE",
+    "title": "Small and Mid-size ISP / WISP Backbone and Access",
+    "subtitle": "Scalable, observable backbones and subscriber access for local ISPs and WISPs, built on RouterOS v7 and CCR / CRS hardware.",
+    "cta": "Discuss my backbone",
+    "capTitle": "Scope of Work",
+    "caps": [
+      { "title": "BGP peering and route filtering", "desc": "Upstream transit and peer sessions, prefix filters, prefix limits and multi-homed path selection." },
+      { "title": "OSPF / iBGP backbone", "desc": "Multi-area design, ring redundancy and convergence tuning." },
+      { "title": "PPPoE access concentration", "desc": "Concentrator planning, authentication, plan bandwidth and subscriber management integration." },
+      { "title": "IPv6 dual stack", "desc": "Address planning, DHCPv6-PD and firewall policy." },
+      { "title": "Monitoring and alerting", "desc": "SNMP, IPFIX, Prometheus and Grafana dashboards." },
+      { "title": "Security hardening", "desc": "Management plane restriction, service minimization and configuration audit." }
+    ],
+    "archTitle": "Reference architecture: dual-upstream, dual-core ISP backbone",
+    "archDesc": "Two upstreams connect over BGP to two core routers, which interconnect over OSPF and feed PPPoE concentrators and subscribers.",
+    "toolEyebrow": "TOOL 02",
+    "toolTitle": "Backbone Capacity Estimator",
+    "toolIntro": "Enter subscribers and plan speed for a rough peak demand and link count. This is a simplified planning model with adjustable assumptions, not a guarantee.",
+    "subs": "Subscribers",
+    "plan": "Average plan speed (Mbps)",
+    "conc": "Peak concurrency (%)",
+    "head": "Headroom (%)",
+    "link": "Single link speed (Gbps)",
+    "util": "Target max utilization (%)",
+    "outPeak": "Estimated peak demand",
+    "outRec": "Recommended upstream capacity (with headroom)",
+    "outLinks": "Links required (including N+1 spare)",
+    "outFormula": "Method: subscribers × plan speed × concurrency, times headroom; links = recommended capacity ÷ (link speed × target utilization), rounded up, plus one spare.",
+    "unitG": "Gbps",
+    "lawTitle": "Regulatory note",
+    "law": "CGNAT, log retention and similar topics depend on regulator rules and contracts. We help with technical planning but do not give legal advice."
+  },
+  "diagramIsp": {
+    "up1": "Upstream A",
+    "up2": "Upstream B",
+    "core1": "Core 1",
+    "core2": "Core 2",
+    "bras": "PPPoE concentrator",
+    "users": "Subscriber access",
+    "fig": "ISP backbone reference architecture: dual upstream, dual core, PPPoE concentrator"
   }
 }

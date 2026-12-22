@@ -1,172 +1,143 @@
 {
-  "meta": {
-    "title": "MikroTik 專業技術服務團隊｜企業網路架構、資安加固與高可用工程",
-    "description": "MikroTik Certified Consultant 團隊，提供 RouterOS v6/v7 企業網路架構設計、WireGuard/IPsec 多據點 VPN、BGP/OSPF、多線負載平衡與資安加固，並交付完整文件。",
-    "ogTitle": "MikroTik 專業技術服務團隊",
-    "locale": "zh_TW"
-  },
+  "lang": "zh-TW",
+  "ogLocale": "zh_TW",
   "brand": "MikroTik 專業技術服務團隊",
   "common": {
     "skip": "跳到主要內容",
-    "toTop": "回到頁首",
-    "tunnel": "加密通道"
+    "source": "資料來源",
+    "mikrotikDoc": "MikroTik RouterOS 官方文件：NVIDIA DGX Spark clusters",
+    "copy": "複製",
+    "copied": "已複製",
+    "copyFail": "複製失敗，請手動選取文字",
+    "refArch": "參考架構示意（非客戶實績）",
+    "officialNote": "以下設定依 MikroTik 官方範例整理，實際埠名稱、版本與數值請於設備上確認。",
+    "langSwitch": "語言切換"
+  },
+  "meta": {
+    "home": {
+      "title": "MikroTik 專業技術服務團隊｜ISP 骨幹與 AI 叢集 RoCE 網路工程",
+      "desc": "MikroTik Certified Consultant。為中小型 ISP 設計 BGP/OSPF 骨幹，為地端 LLM 叢集規劃 100G/200G/400G RoCEv2 無損乙太網路（PFC/ECN），並附驗收測試。"
+    },
+    "ai": {
+      "title": "AI 叢集 RoCE 網路｜CRS504／CRS804／PFC／ECN 規劃與驗收｜MikroTik 專業技術服務團隊",
+      "desc": "地端 LLM 叢集的網路選型、PFC/ECN/DSCP 設定與 ib_write_bw 驗收。內建叢集規劃器與設定產生器，依 MikroTik 官方文件。"
+    },
+    "isp": {
+      "title": "中小型 ISP 骨幹與接入｜BGP／OSPF／PPPoE｜MikroTik 專業技術服務團隊",
+      "desc": "中小型 ISP/WISP 的 BGP 對等、OSPF 骨幹、PPPoE 接入、IPv6 與監控設計，附容量估算工具。"
+    }
   },
   "nav": {
-    "about": "關於我們",
-    "services": "專業服務",
-    "cases": "架構案例",
-    "comparison": "優勢比較",
-    "process": "服務流程",
+    "ai": "AI 叢集網路",
+    "isp": "ISP 骨幹",
+    "method": "工程方法",
+    "about": "認證",
     "faq": "常見問題",
     "cta": "免費架構諮詢",
-    "menuOpen": "開啟選單",
-    "menuClose": "關閉選單",
-    "mainNav": "主要導覽",
-    "lang": "語言切換"
+    "open": "開啟選單",
+    "close": "關閉選單",
+    "main": "主要導覽"
   },
   "hero": {
-    "badge": "MIKROTIK CERTIFIED CONSULTANT · ROUTEROS v6 / v7",
-    "title": "企業級 MikroTik 架構設計、資安加固與高可用網路工程",
-    "subtitle": "從多據點 WireGuard 骨幹、BGP/OSPF 動態路由到防火牆稽核，我們以可回滾、可驗收、附完整文件的方式，把網路做成可長期維運的基礎設施。",
-    "cta1": "啟動需求評估",
-    "cta2": "瀏覽服務項目",
-    "stat1": "RouterOS 版本",
-    "stat2": "驗收交付",
-    "stat2v": "附 Export 備份與拓樸文件",
-    "stat3": "施作方式",
-    "stat3v": "遠端 / 現場",
-    "diagramLabel": "核心網路架構示意圖：Multi-WAN、防火牆、核心路由與 WireGuard 網狀 VPN",
-    "wan": "多線 WAN",
-    "firewall": "防火牆",
-    "core": "核心路由",
-    "lan": "內網 VLAN",
-    "branch": "分點",
-    "mesh": "WireGuard 網狀"
+    "badge": "MIKROTIK CERTIFIED CONSULTANT · ROUTEROS v7 · ROCEv2 / PFC / ECN",
+    "title": "從 ISP 骨幹到 GPU 叢集，用 MikroTik 打造可驗證的網路",
+    "subtitle": "RouterOS v7 上的 BGP/OSPF 骨幹與資安加固，以及 100G 至 400G 的 RoCEv2 無損乙太網路。每項設定附驗收測試，每項技術主張附出處。",
+    "cta1": "規劃我的 AI 叢集網路",
+    "cta2": "查看 ISP 骨幹方案",
+    "fig": "參考架構：4 節點 AI 叢集與 CRS804 交換器，標示 RoCEv2 流量類別與 PFC/ECN"
+  },
+  "diagram": {
+    "unit": "運算節點",
+    "switch": "CRS804",
+    "office": "辦公室網路",
+    "mgmt": "管理與下載",
+    "fabric": "叢集骨幹",
+    "link": "200G 每節點"
+  },
+  "lines": {
+    "eyebrow": "PRODUCT LINES",
+    "title": "兩條專業產品線",
+    "intro": "共同點是：先量測、再調校，並以可重現的測試驗收。",
+    "more": "了解詳情",
+    "ai": {
+      "tag": "LINE 01",
+      "title": "地端 LLM 叢集網路（RoCEv2）",
+      "desc": "為 DGX Spark 類桌面級 AI 主機組成的小型叢集，設計 100G 或 200G 的交換網路。",
+      "points": [
+        "交換器選型：CRS504、CRS520、CRS804、CRS812",
+        "PFC、ECN、DSCP 對映、巨型幀與 FEC 設定",
+        "節點端 QoS 與 NCCL 流量標記",
+        "ib_write_bw 壓力測試與計數器驗收"
+      ]
+    },
+    "isp": {
+      "tag": "LINE 02",
+      "title": "中小型 ISP／WISP 骨幹與接入",
+      "desc": "為在地 ISP 與 WISP 設計穩定、可擴充、可監控的骨幹與用戶接入。",
+      "points": [
+        "BGP 對等、路由過濾與多出口",
+        "OSPF 骨幹與 PPPoE 接入集中",
+        "IPv6 雙堆疊與頻寬管理",
+        "SNMP、IPFIX 與告警監控"
+      ]
+    }
+  },
+  "principles": {
+    "eyebrow": "METHOD",
+    "title": "工程原則",
+    "items": [
+      { "title": "主張必附出處", "desc": "引用廠商功能與數據時，標明文件來源與版本；沒有實測的數字不放。" },
+      { "title": "先量測，再調校", "desc": "以 ib_write_bw、計數器與封包擷取建立基準，再改設定，而不是憑經驗堆參數。" },
+      { "title": "每次變更可回滾", "desc": "變更前 export 與 binary backup，施作使用 Safe Mode，並備妥回滾步驟。" }
+    ]
+  },
+  "snippet": {
+    "eyebrow": "REFERENCE CONFIG",
+    "title": "RoCEv2 無損佇列：交換器端設定範例",
+    "desc": "RoCEv2 資料對映到流量類別 3，並啟用 PFC 與 ECN。以下為 MikroTik 官方 CRS804 範例的節錄。",
+    "caption": "RouterOS v7.26 · CRS804-4DDQ-hRM · 4 節點 × 200 Gbit/s",
+    "note": "官方量測顯示，在其測試環境與批次 RDMA 傳輸同時進行時，文字生成速度保有單一使用者約 95%、8 位使用者約 90%，且批次封包無遺失。此為 MikroTik 的測試結果，不是本團隊實績。"
   },
   "about": {
-    "eyebrow": "ABOUT",
-    "title": "團隊實力與國際認證",
-    "intro": "團隊持有 MikroTik Certified Consultant、MTCNA、MTCRE、ISO 27001:2022 LA、Google Cybersecurity 與 Fortinet FCP-NS 等認證，兼具路由工程與資安稽核背景，能把設計、施作與合規文件一次補齊。",
-    "certTitle": "認證與資格",
+    "eyebrow": "CREDENTIALS",
+    "title": "團隊認證",
+    "intro": "持有 MikroTik Certified Consultant、MTCNA、MTCRE、ISO 27001:2022 LA、Google Cybersecurity 與 Fortinet FCP-NS 等認證。路由工程與資安稽核背景，讓設計、施作與文件可以一次完成。",
     "certs": [
-      { "name": "MikroTik Certified Network Associate" },
-      { "name": "MikroTik Certified Routing Engineer" },
-      { "name": "ISC2 Certified in Cybersecurity" },
-      { "name": "Fortinet Certified Professional, Network Security" },
-      { "name": "Google Cybersecurity Certificate" }
-    ],
-    "valuesTitle": "三項核心價值",
-    "values": [
-      { "title": "直擊痛點", "desc": "先釐清斷線、頻寬、權限與合規的真正瓶頸，再提出對應架構，不賣用不到的功能。" },
-      { "title": "高成本效益", "desc": "以 MikroTik 硬體與 RouterOS 授權取代昂貴封閉方案，常見企業場景可大幅降低採購與授權成本。" },
-      { "title": "長期技術夥伴", "desc": "交付後提供設定備份、變更紀錄與遠端支援，升級與擴點時由同一批工程師接手。" }
-    ]
-  },
-  "services": {
-    "eyebrow": "SERVICES",
-    "title": "專業技術服務",
-    "intro": "三項旗艦服務涵蓋多數企業需求，其餘進階項目可依現場環境單獨或組合承接。",
-    "flagshipTitle": "旗艦服務",
-    "advancedTitle": "進階技術服務",
-    "consult": "針對此項諮詢",
-    "flagship": [
-      { "title": "總部與多據點 Hub & Spoke 架構", "desc": "規劃位址、路由與備援，讓總部與各分點以統一政策互通，並可集中管理與監控。" },
-      { "title": "RouterOS 資安防護與稽核", "desc": "防火牆規則重整、管理介面收斂、服務最小化與設定稽核，產出可對應 ISO 27001 的檢核紀錄。" },
-      { "title": "WireGuard 高效能加密 VPN", "desc": "以 WireGuard 建立低延遲站對站與遠端員工連線，含金鑰輪替與存取範圍控管。" }
-    ],
-    "advanced": [
-      { "title": "VPN 建置", "desc": "IPsec、WireGuard、L2TP 與 SSTP 依場景選型與調校。" },
-      { "title": "BGP/OSPF 動態路由", "desc": "多區域 OSPF、BGP 對等與路由過濾，支援多出口與 ISP 互連。" },
-      { "title": "QoS Queue Tree 頻寬治理", "desc": "依部門、應用與時段分級限速，保障關鍵服務延遲。" },
-      { "title": "多線負載平衡與 Failover", "desc": "PCC 分流搭配 Netwatch 偵測，斷線時自動切換。" },
-      { "title": "WISP/ISP 核心骨幹", "desc": "PPPoE 集中、骨幹路由與使用者頻寬管理架構。" },
-      { "title": "CAPsMAN 無線整合", "desc": "集中配置多台 AP、漫遊與 SSID/VLAN 對映。" },
-      { "title": "網路資安健檢", "desc": "盤點開放服務、弱點與規則衝突，提供優先順序修補清單。" }
-    ]
-  },
-  "cases": {
-    "eyebrow": "ARCHITECTURE",
-    "title": "中小企業架構實例",
-    "intro": "以下為常見的三種典型架構。實際設計會依據點數量、線路與合規需求調整。",
-    "challenge": "面臨挑戰",
-    "solution": "架構方案",
-    "benefit": "預期效益",
-    "items": [
-      {
-        "tag": "CASE 01",
-        "title": "多據點企業加密骨幹",
-        "subtitle": "Site-to-Site IPsec / WireGuard",
-        "challenge": "各分點以固定 IP 或浮動 IP 上網，人工維護 VPN 容易出錯，遠端員工存取內部系統缺乏統一政策。",
-        "solution": "總部 Core Router 作為 Hub，分點 A/B 以 WireGuard 或 IPsec 建立加密通道，OSPF 或靜態路由自動同步網段，遠端辦公以獨立 Peer 接入並限制可存取範圍。",
-        "benefit": "新增據點只需複製標準範本；通道中斷可由監控與路由備援快速回復，跨點流量全程加密。",
-        "svg": { "hq": "總部 Core Router", "a": "分點 A", "b": "分點 B", "remote": "遠端辦公", "routing": "OSPF 路由", "internet": "Internet" }
-      },
-      {
-        "tag": "CASE 02",
-        "title": "商場／企業公共 Wi-Fi 與 VLAN 隔離",
-        "subtitle": "Hotspot + Guest Isolation",
-        "challenge": "訪客與內部設備共用網段，存在橫向存取風險；公共 Wi-Fi 缺少認證與頻寬限制，影響營運網路。",
-        "solution": "以 VLAN 切分內網與訪客網段，訪客 VLAN 啟用 Hotspot Portal 認證，防火牆禁止訪客存取內網，並以 Queue 限制每位使用者頻寬。",
-        "benefit": "訪客與營運流量完全隔離；可留存認證紀錄，頻寬不再被少數使用者佔滿。",
-        "svg": { "internet": "Internet", "gateway": "閘道路由器", "corp": "內網 VLAN 10", "guest": "訪客 VLAN 20", "portal": "Hotspot 認證", "limit": "頻寬限速", "isolation": "存取隔離" }
-      },
-      {
-        "tag": "CASE 03",
-        "title": "多線路負載平衡與自動容錯",
-        "subtitle": "Dual-WAN PCC + Failover",
-        "challenge": "單一線路中斷即停擺，雙線卻無法同時使用，對外服務與員工上網在尖峰時段互相競爭。",
-        "solution": "ISP 1 與 ISP 2 同時接入，以 PCC 依連線分流；Netwatch 持續偵測各線路閘道，異常時自動調整路由並在恢復後回切。",
-        "benefit": "兩條線路頻寬同時利用；單線故障時使用者幾乎無感切換，並保留事件紀錄。",
-        "svg": { "isp1": "ISP 1", "isp2": "ISP 2", "router": "MikroTik 路由器", "pcc": "PCC 分流策略", "netwatch": "Netwatch 偵測", "lan": "內網 LAN" }
-      }
-    ]
-  },
-  "comparison": {
-    "eyebrow": "COMPARISON",
-    "title": "優勢比較",
-    "intro": "針對企業網路專案最常見的三種合作對象，逐項比較。",
-    "criteria": "評估項目",
-    "ours": "我們的團隊",
-    "si": "傳統 SI 廠商",
-    "freelance": "一般自由接案者",
-    "recommended": "推薦",
-    "rows": [
-      { "label": "技術深度", "ours": "MikroTik 認證顧問，涵蓋路由、VPN 與資安稽核", "si": "多品牌整合，MikroTik 常外包或僅基礎設定", "freelance": "視個人經驗，深度不一" },
-      { "label": "客製化彈性", "ours": "依場景設計，可編寫腳本與標準範本", "si": "多採固定套餐，變更需重新報價", "freelance": "彈性高，但缺少標準化流程" },
-      { "label": "導入成本", "ours": "使用 MikroTik 降低硬體與授權成本，報價明確", "si": "含專案管理與通路費用，成本較高", "freelance": "報價低，後續維護風險自負" },
-      { "label": "長期支援", "ours": "交付文件、備份與遠端支援，可簽維護約", "si": "有維護合約，但響應流程較長", "freelance": "依個人時間，無保證" },
-      { "label": "資安合規", "ours": "ISO 27001:2022 LA 背景，可對應稽核要求", "si": "具合規經驗，但未必熟悉 RouterOS", "freelance": "通常不含合規文件" }
+      "MikroTik Certified Network Associate",
+      "MikroTik Certified Routing Engineer",
+      "ISC2 Certified in Cybersecurity",
+      "Fortinet Certified Professional, Network Security",
+      "Google Cybersecurity Certificate"
     ]
   },
   "process": {
     "eyebrow": "PROCESS",
     "title": "標準服務流程",
-    "intro": "每一階段都有明確交付物，變更前先備份，確保可回滾。",
     "steps": [
-      { "title": "需求諮詢", "desc": "了解現況、痛點與預算，簽署 NDA 後取得必要資訊。" },
-      { "title": "架構分析", "desc": "審視設備、線路與設定，提出拓樸與風險評估。" },
-      { "title": "方案與報價", "desc": "提出分階段方案、時程與固定範圍報價。" },
-      { "title": "遠端／現場施作", "desc": "於維護窗口施作，採 Safe Mode 與 Export 備份保護。" },
-      { "title": "壓力驗收與交付文件", "desc": "壓力與故障切換測試，交付拓樸圖與設定文件。" }
+      { "title": "需求諮詢", "desc": "了解工作負載、規模、預算與時程，簽署 NDA。" },
+      { "title": "架構分析", "desc": "盤點設備與線路，提出拓樸、容量與風險評估。" },
+      { "title": "方案與報價", "desc": "分階段方案、料件清單與固定範圍報價。" },
+      { "title": "遠端／現場施作", "desc": "維護窗口內施作，Safe Mode 與 Export 備份保護。" },
+      { "title": "壓力驗收與交付", "desc": "壓力測試、故障切換測試，交付拓樸與設定文件。" }
     ]
   },
   "est": {
     "eyebrow": "CONTACT",
     "title": "架構需求評估與快速諮詢",
-    "intro": "填寫下列資訊，右側即時產生技術諮詢摘要。無需註冊，可複製、以 Email 寄出，或轉到 Telegram 與完整表單。",
+    "intro": "填寫後右側會即時產生技術諮詢摘要。可複製、以 Email 寄出，或轉到 Telegram 與完整表單。",
     "typeLabel": "需求類型（可複選）",
     "types": {
+      "ai": "AI 叢集網路（RoCE）",
+      "isp": "ISP／WISP 骨幹",
+      "bgp": "BGP／OSPF 路由",
       "vpn": "多據點 VPN",
-      "security": "資安加固",
-      "lb": "負載平衡",
-      "wisp": "WISP/BGP",
-      "capsman": "CAPsMAN",
+      "security": "資安加固與稽核",
       "migrate": "v6 升 v7 遷移"
     },
-    "scaleLabel": "據點／設備規模",
-    "scale": ["單一據點（1–10 台設備）", "2–5 個據點", "6–20 個據點", "20 個據點以上"],
+    "scaleLabel": "規模",
+    "scale": ["單一據點或 2–4 個節點", "5–16 個節點或 2–5 個據點", "17 個節點以上或 6 個據點以上", "尚在評估"],
     "envLabel": "現有環境簡述",
-    "envPlaceholder": "例如：總部加 3 個分點，目前使用 RB4011，ISP 為光纖與 4G 備援，需要……",
+    "envPlaceholder": "例如：4 台 DGX Spark，預計 200G 互連，另有 NAS；目前尚無交換器……",
     "timelineLabel": "期望時程",
     "timeline": ["1 週內", "2–4 週", "1–3 個月", "尚在評估"],
     "nameLabel": "姓名／公司",
@@ -179,35 +150,157 @@
     "fTimeline": "期望時程",
     "fName": "姓名／公司",
     "fContact": "聯絡方式",
-    "empty": "尚未選擇",
+    "empty": "未填寫",
     "needType": "請至少選擇一項需求類型，才能產生摘要。",
     "copy": "一鍵複製摘要",
     "copied": "摘要已複製到剪貼簿",
-    "copyFail": "複製失敗，請手動選取文字",
     "email": "以 Email 送出",
     "telegram": "前往 Telegram",
     "form": "開啟完整 Google 表單",
     "mailSubject": "MikroTik 架構諮詢需求",
-    "channelsTitle": "送出途徑",
+    "channels": "送出途徑",
     "noBackend": "本頁不會上傳任何資料，內容僅存在於您的瀏覽器。"
   },
   "faq": {
     "eyebrow": "FAQ",
-    "title": "企業常見問題",
+    "title": "常見問題",
     "items": [
-      { "q": "施作前是否可以簽署 NDA？", "a": "可以。第一次接觸時即可先簽署 NDA，再提供設備設定與網路拓樸，所有資料僅用於本次專案並於結案後依約處理。" },
-      { "q": "遠端施作如何確保不斷線並可回滾？", "a": "變更前先執行 /export 與 binary backup，施作時使用 Safe Mode，連線中斷即自動還原；重大變更排在維護窗口並預先準備回滾腳本。" },
-      { "q": "RouterOS v6 要升級到 v7 嗎？如何評估？", "a": "評估重點為功能相容（例如 BGP、OSPF 設定語法與 WireGuard）、硬體記憶體與現有腳本。我們會先在測試環境驗證並提供分階段升級計畫，必要時保留 v6 的穩定長期版本。" },
-      { "q": "硬體採購有什麼建議？", "a": "依頻寬、加密吞吐量與連線數選型，例如小型據點 hAP，核心使用 RB5009 或 CCR 系列。我們提供型號建議與備品配置，您可自行採購或由我們協助。" },
-      { "q": "交付後如何維護？", "a": "交付含設定備份、拓樸圖與操作說明，並可簽訂年度維護約，包括遠端排障、韌體更新與定期設定備份檢查。" }
+      { "q": "跑 RoCEv2 一定要 PFC 嗎？", "a": "不一定。依 MikroTik 官方範例，只承載叢集推論流量的 100G 網路不需要流量控制，只需巨型幀與 FEC。當網路同時承載批次傳輸，或使用 CRS804 的 200G 連線時，官方範例採用 PFC 搭配 ECN。我們會依你的流量型態決定，並以測試驗證。" },
+      { "q": "MikroTik 交換器能撐多大的 AI 叢集？", "a": "官方範例涵蓋 4 台節點的叢集；規格上 CRS804 以分岔線可接 8 台 200G 節點、CRS520 可接 16 台 100G 節點。更大規模的 GPU 資料中心不是我們目前承接的範圍，我們會直接告知。" },
+      { "q": "可以簽署 NDA 嗎？", "a": "可以。首次接觸就可先簽 NDA，再提供拓樸與設備設定。" },
+      { "q": "遠端施作如何避免斷線並可回滾？", "a": "變更前先 /export 與 binary backup，施作使用 Safe Mode，連線中斷即自動還原；重大變更排在維護窗口，並事先準備回滾腳本。" },
+      { "q": "交付後如何維護？", "a": "交付含設定備份、拓樸圖與驗收紀錄，並可簽訂維護約，包括遠端排障、韌體更新與設定備份檢查。" }
     ]
   },
   "footer": {
-    "about": "專注於 MikroTik RouterOS 的企業網路架構、資安與維運服務。",
+    "about": "專注於 MikroTik RouterOS 的 ISP 骨幹與 AI 叢集網路工程。",
     "links": "快速連結",
     "contact": "聯絡方式",
     "copy": "© {year} MikroTik 專業技術服務團隊。保留所有權利。",
     "copyEmail": "複製 Email",
     "emailCopied": "Email 已複製"
+  },
+  "ai": {
+    "eyebrow": "AI CLUSTER NETWORK",
+    "title": "地端 LLM 叢集的 RoCEv2 網路",
+    "subtitle": "從選交換器到驗收壓力測試：為 DGX Spark 類桌面級 AI 主機組成的小型叢集，設計 100G／200G 交換網路。",
+    "cta": "規劃我的叢集",
+    "cta2": "跳到規劃器",
+    "scopeTitle": "適用範圍與邊界",
+    "scope": [
+      "適用：2 至 16 台節點的小型地端叢集，單一交換器的星狀架構。",
+      "可承接：交換器選型、設定、節點端 QoS、驗收測試與排障。",
+      "不承接：大型 GPU 資料中心的多層 Leaf-Spine。若需求超出，我們會直接告知。"
+    ],
+    "whyTitle": "為什麼網路會決定叢集表現",
+    "why": [
+      { "title": "RoCEv2 對丟包敏感", "desc": "多台節點同時對同一台送出大量資料時，沒有流量控制的交換器會丟封包；RoCEv2 雖能重傳，但傳輸速度會明顯下降。" },
+      { "title": "PFC 只暫停一個類別", "desc": "優先權流量控制（PFC）只暫停某一流量類別的傳送端，其他類別不受影響，讓推論流量保持無損。" },
+      { "title": "ECN 讓送端先放慢", "desc": "交換器在佇列變長時標記 ECN，送端在觸發 PFC 暫停之前先降速，佇列較短，延遲較低。" }
+    ],
+    "classesTitle": "流量類別對映",
+    "classes": {
+      "head": ["流量", "DSCP", "IP traffic class", "交換器類別", "節點優先權"],
+      "rows": [
+        ["RoCEv2 資料", "26", "106", "3", "3"],
+        ["壅塞通知封包（CNP）", "48", "192", "6", "6"],
+        ["其他流量", "0", "0", "預設", "0"]
+      ]
+    },
+    "archTitle": "參考架構：4 節點 × 200 Gbit/s",
+    "archDesc": "叢集骨幹與辦公室網路分開。交換器只承載節點之間的流量，管理、下載與使用者存取走另一條網路。",
+    "plannerEyebrow": "TOOL 01",
+    "plannerTitle": "叢集規劃器",
+    "plannerIntro": "輸入節點數與連線速率，取得交換器建議、線材清單與流量控制建議。邏輯依 MikroTik 官方文件的交換器對照表。",
+    "genTitle": "交換器設定產生器",
+    "genDesc": "依你的選擇產生 RouterOS 設定草稿，可直接複製。",
+    "acceptTitle": "驗收清單",
+    "acceptIntro": "驗收的每一步都有指令與預期結果，交付時附上輸出紀錄。",
+    "accept": [
+      { "title": "鏈路速率", "cmd": "/interface/ethernet/monitor qsfp56-dd-1-1 once", "expect": "status: link-ok，rate: 200Gbps（CRS804）" },
+      { "title": "硬體卸載", "cmd": "/interface/bridge/port/print", "expect": "四個橋接埠皆有 H（hardware offloaded）旗標" },
+      { "title": "巨型幀路徑", "cmd": "ping -c 3 -M do -s 8972 192.168.100.22", "expect": "每對節點、兩個介面都能通過" },
+      { "title": "節點端 QoS", "cmd": "mlnx_qos -i enp1s0f0np0", "expect": "Priority trust state: dscp；PFC 為 0 0 0 1 0 0 0 0" },
+      { "title": "壅塞下的 PFC", "cmd": "/interface/ethernet/print stats where name~\"qsfp56-dd-.-1\"", "expect": "送端埠 tx-pause 增加；tx-drop-queue3-packet 維持 0" },
+      { "title": "ECN 標記", "cmd": "cat /sys/class/infiniband/rocep1s0f0/ports/1/hw_counters/np_ecn_marked_roce_packets", "expect": "壅塞測試時計數增加" }
+    ],
+    "deliverTitle": "交付內容",
+    "deliver": ["拓樸圖與線材標籤表", "交換器設定檔（export）與節點端設定", "驗收指令輸出紀錄", "疑難排解手冊"]
+  },
+  "planner": {
+    "nodes": "節點數",
+    "speed": "每節點速率",
+    "reserve": "額外埠數（儲存、上行等）",
+    "shared": "網路同時承載批次傳輸（檔案複製、儲存流量）",
+    "result": "建議結果",
+    "switch": "交換器",
+    "links": "所需連線數",
+    "cables": "線材",
+    "flow": "流量控制",
+    "notes": "備註",
+    "s504": "CRS504-4XQ-IN（4 × 100G QSFP28）",
+    "s520": "CRS520-4XS-16XQ-RM（16 × 100G QSFP28）",
+    "s804": "CRS804-4DDQ-hRM（4 × 400G QSFP56-DD）",
+    "s804b": "CRS804-4DDQ-hRM，搭配 400G 轉 2 × 200G 分岔線",
+    "s812": "CRS812-8DS-2DQ-2DDQ-RM 為 6 連線的替代選項（2 × 400G 加 2 × 200G）",
+    "multi": "超出單一交換器範例。需要多交換器設計，請直接諮詢。",
+    "cable100": "{n} 條 100G QSFP28 DAC（如 MikroTik XQ+DA0001 1 m、XQ+DA0003 3 m）",
+    "cable200": "{n} 條 200G QSFP56 DAC（200GBASE-CR4）",
+    "cableBreak": "{b} 條 400G QSFP56-DD 轉 2 × 200G QSFP56 分岔線，另 {d} 條 200G QSFP56 DAC",
+    "flowNone": "不需要。只承載叢集推論流量的 100G 網路，使用巨型幀與 FEC 即可。",
+    "flowPfc": "建議 PFC（流量類別 3）搭配 ECN。官方範例：暫停門檻 10%、恢復門檻 5%。",
+    "flowPfc504": "網路同時承載批次傳輸時建議使用 PFC。CRS504 的暫停門檻請維持在 25% 以下（無動態緩衝）。",
+    "noteMtu": "節點與交換器使用巨型幀：節點 MTU 9000，交換器 l2mtu 9500。",
+    "noteFec": "100G 埠請設定 fec-mode=fec91。",
+    "noteTwoIf": "每個節點的 QSFP 埠有兩個網路介面，200G 連線需要應用程式同時使用兩者。",
+    "noteSource": "依 MikroTik 官方交換器對照表，最終請以實機驗證。",
+    "gen504": "# CRS504：硬體卸載橋接、巨型幀與 RS-FEC",
+    "gen804": "# CRS804：橋接、巨型幀、PFC 與 ECN",
+    "genBreak": "# 使用分岔線時，埠名稱與設定不同，將於諮詢時依實機確認。",
+    "genOther": "# 此型號的埠名稱請參考官方文件，或於諮詢時由我們產生。",
+    "unitHead": "# 節點端（每台）：信任 DSCP、PFC 於優先權 3、關閉 802.3x 暫停",
+    "dl": "跳到設定產生器"
+  },
+  "isp": {
+    "eyebrow": "ISP BACKBONE",
+    "title": "中小型 ISP／WISP 骨幹與接入",
+    "subtitle": "為在地 ISP 與 WISP 設計可擴充、可監控的骨幹與用戶接入，以 RouterOS v7 與 CCR／CRS 系列實作。",
+    "cta": "討論我的骨幹",
+    "capTitle": "服務範圍",
+    "caps": [
+      { "title": "BGP 對等與路由過濾", "desc": "上游 Transit 與同業對等、前綴過濾、前綴數量限制與多出口選路。" },
+      { "title": "OSPF／iBGP 骨幹", "desc": "多區域設計、環狀備援與收斂時間調校。" },
+      { "title": "PPPoE 接入集中", "desc": "接入集中器規劃、認證、頻寬方案與用戶管理整合。" },
+      { "title": "IPv6 雙堆疊", "desc": "位址規劃、DHCPv6-PD 與防火牆策略。" },
+      { "title": "監控與告警", "desc": "SNMP、IPFIX、Prometheus 與 Grafana 儀表板。" },
+      { "title": "安全加固", "desc": "管理面收斂、服務最小化與設定稽核。" }
+    ],
+    "archTitle": "參考架構：雙上游、雙核心的 ISP 骨幹",
+    "archDesc": "兩條上游透過 BGP 接入兩台核心路由器，核心之間以 OSPF 互連，並向下接入集中器與用戶。",
+    "toolEyebrow": "TOOL 02",
+    "toolTitle": "骨幹容量粗估",
+    "toolIntro": "輸入用戶數與方案頻寬，粗估尖峰需求與所需鏈路。這是規劃用的簡化模型，假設可自行調整，不代表實際保證。",
+    "subs": "用戶數",
+    "plan": "平均方案頻寬（Mbps）",
+    "conc": "尖峰同時使用率（%）",
+    "head": "預留餘裕（%）",
+    "link": "單一鏈路速率（Gbps）",
+    "util": "目標利用率上限（%）",
+    "outPeak": "估計尖峰需求",
+    "outRec": "建議上游總容量（含餘裕）",
+    "outLinks": "所需鏈路數（含 N+1 備援）",
+    "outFormula": "計算方式：用戶數 × 方案頻寬 × 同時使用率，乘上餘裕；鏈路數 = 建議容量 ÷（單條速率 × 目標利用率）進位，再加 1 條備援。",
+    "unitG": "Gbps",
+    "lawTitle": "法規提醒",
+    "law": "CGNAT、日誌留存等議題依主管機關規範與契約而定。我們可協助技術規劃，但不提供法律意見。"
+  },
+  "diagramIsp": {
+    "up1": "上游 A",
+    "up2": "上游 B",
+    "core1": "核心 1",
+    "core2": "核心 2",
+    "bras": "PPPoE 集中器",
+    "users": "用戶接入",
+    "fig": "ISP 骨幹參考架構：雙上游、雙核心、PPPoE 集中器"
   }
 }

@@ -1,0 +1,164 @@
+---
+import { getDict, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = getDict(lang);
+const p = d.planner;
+const cfg = JSON.stringify({ p, copied: d.common.copied, fail: d.common.copyFail });
+---
+<div data-planner={cfg} class="grid gap-6 lg:grid-cols-[360px_1fr]">
+  <form id="pl-form" class="panel space-y-5 p-5 sm:p-6" novalidate>
+    <div>
+      <label for="pl-nodes" class="mb-1.5 flex items-center justify-between text-sm font-medium text-ink"><span>{p.nodes}</span><output id="pl-nodes-out" class="font-mono text-accent">4</output></label>
+      <input id="pl-nodes" type="range" min="2" max="16" step="1" value="4" class="w-full accent-[#4C9AE0]" />
+    </div>
+    <div>
+      <label for="pl-speed" class="mb-1.5 block text-sm font-medium text-ink">{p.speed}</label>
+      <select id="pl-speed" class="field font-mono"><option value="100">100 Gbit/s</option><option value="200" selected>200 Gbit/s</option></select>
+    </div>
+    <div>
+      <label for="pl-reserve" class="mb-1.5 block text-sm font-medium text-ink">{p.reserve}</label>
+      <select id="pl-reserve" class="field font-mono"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+    </div>
+    <label class="flex cursor-pointer items-start gap-3 rounded border border-line bg-panel2 px-3 py-3 text-sm has-[:checked]:border-accent">
+      <input id="pl-shared" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-[#4C9AE0]" />
+      <span>{p.shared}</span>
+    </label>
+  </form>
+
+  <div class="min-w-0 space-y-6">
+    <section class="panel p-5 sm:p-6" aria-live="polite" aria-labelledby="pl-res-title">
+      <h3 id="pl-res-title" class="flex items-center gap-2 font-semibold text-ink"><Icon name="cpu" class="h-5 w-5 text-accent" />{p.result}</h3>
+      <dl id="pl-result" class="mt-4 divide-y divide-line text-sm"></dl>
+    </section>
+    <section id="generator" class="panel overflow-hidden">
+      <div class="flex items-center justify-between gap-3 border-b border-line bg-panel2 px-4 py-2.5">
+        <div>
+          <h3 class="text-sm font-semibold text-ink">{d.ai.genTitle}</h3>
+          <p class="text-xs text-muted">{d.ai.genDesc}</p>
+        </div>
+        <button type="button" data-copy-target="pl-gen" data-toast={d.common.copied} data-fail={d.common.copyFail} class="inline-flex shrink-0 items-center gap-1.5 rounded border border-line px-2.5 py-1 text-xs text-body hover:border-accent hover:text-accent"><Icon name="copy" class="h-3.5 w-3.5" />{d.common.copy}</button>
+      </div>
+      <pre id="pl-gen" class="term overflow-x-auto p-4 text-[12.5px] leading-6 text-ink"></pre>
+      <p class="border-t border-line px-4 py-3 text-xs text-muted">{d.common.officialNote}</p>
+    </section>
+  </div>
+</div>
+
+<script>
+  type P = Record<string, string>;
+  const root = document.querySelector<HTMLElement>('[data-planner]');
+  if (root) {
+    const cfg = JSON.parse(root.dataset.planner as string);
+    const p: P = cfg.p;
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
+    const fmt = (s: string, v: Record<string, number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));
+
+    const portLines = (prefix: string, n: number) =>
+      Array.from({ length: n }, (_, i) => `add bridge=bridge1 interface=${prefix}-${i + 1}-1`).join('\n');
+
+    const compute = () => {
+      const nodes = Number($<HTMLInputElement>('pl-nodes').value);
+      const speed = Number($<HTMLSelectElement>('pl-speed').value);
+      const reserve = Number($<HTMLSelectElement>('pl-reserve').value);
+      const shared = $<HTMLInputElement>('pl-shared').checked;
+      const links = nodes + reserve;
+      const notes: string[] = [p.noteMtu, p.noteSource];
+      let sw = '';
+      let cables = '';
+      let flow = '';
+      let gen = '';
+      let model: '504' | '520' | '804' | '804b' | 'multi' = 'multi';
+
+      if (speed === 100) {
+        if (links <= 4) { model = '504'; sw = p.s504; }
+        else if (links <= 16) { model = '520'; sw = p.s520; }
+        cables = fmt(p.cable100, { n: links });
+        notes.push(p.noteFec);
+        flow = shared ? p.flowPfc504 : p.flowNone;
+      } else {
+        notes.push(p.noteTwoIf);
+        flow = p.flowPfc;
+        if (links <= 4) { model = '804'; sw = p.s804; cables = fmt(p.cable200, { n: links }); }
+        else if (links <= 8) {
+          model = '804b'; sw = p.s804b;
+          const b = links - 4;
+          cables = fmt(p.cableBreak, { b, d: 4 - b });
+          if (links <= 6) notes.push(p.s812);
+        }
+      }
+      if (model === 'multi') { sw = p.multi; cables = '-'; }
+
+      // config generator
+      if (model === '504') {
+        gen = [
+          p.gen504,
+          '/interface/bridge/add name=bridge1',
+          '/interface/bridge/port',
+          portLines('qsfp28', Math.min(links, 4)),
+          '/interface/ethernet',
+          'set [find name~"qsfp28-"] l2mtu=9500',
+          'set [find name~"qsfp28-.-1"] fec-mode=fec91',
+          ...(shared ? ['', '# PFC (shared traffic): see official doc; keep pause-threshold <= 25% on CRS504'] : []),
+        ].join('\n');
+      } else if (model === '804') {
+        gen = [
+          p.gen804,
+          '/interface/bridge/add name=bridge1',
+          '/interface/bridge/port',
+          portLines('qsfp56-dd', links),
+          '/interface/ethernet',
+          'set [find name~"qsfp56-dd-"] l2mtu=9500',
+          '/interface/ethernet/switch/qos/profile',
+          'add dscp=26 name=roce traffic-class=3',
+          'add dscp=48 name=cnp traffic-class=6',
+          '/interface/ethernet/switch/qos/priority-flow-control',
+          'add name=pfc-tc3 rx=yes tx=yes traffic-class=3 \\',
+          '    pause-threshold=10% resume-threshold=5%',
+          '/interface/ethernet/switch/qos/port',
+          'set [find name~"qsfp56-dd-.-1"] pfc=pfc-tc3 trust-l3=keep',
+          '/interface/ethernet/switch/qos/tx-manager/queue',
+          'set [find traffic-class=3] ecn=yes',
+          '/interface/ethernet/switch/qos/settings',
+          'set wred-threshold=high',
+        ].join('\n');
+      } else if (model === '804b') gen = p.genBreak;
+      else gen = p.genOther;
+
+      if (speed === 200 || shared) {
+        gen += [
+          '',
+          '',
+          p.unitHead,
+          'sudo mlnx_qos -i enp1s0f0np0 --trust=dscp --pfc=0,0,0,1,0,0,0,0',
+          'sudo mlnx_qos -i enP2p1s0f0np0 --trust=dscp --pfc=0,0,0,1,0,0,0,0',
+          'sudo ethtool -A enp1s0f0np0 rx off tx off',
+          'sudo ethtool -A enP2p1s0f0np0 rx off tx off',
+          '# NCCL_IB_HCA=rocep1s0f0,roceP2p1s0f0 NCCL_IB_MERGE_NICS=1 NCCL_IB_TC=106',
+        ].join('\n');
+      }
+      if (model === 'multi') gen = '';
+
+      const row = (k: string, v: string) =>
+        `<div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4"><dt class="text-xs font-medium text-muted">${esc(k)}</dt><dd class="min-w-0 text-ink">${v}</dd></div>`;
+      $('pl-result').innerHTML =
+        row(p.switch, `<span class="font-mono text-[13px] ${model === 'multi' ? 'text-amber' : ''}">${esc(sw)}</span>`) +
+        row(p.links, `<span class="font-mono">${links}</span> × ${speed}G`) +
+        row(p.cables, esc(cables)) +
+        (model === 'multi' ? '' : row(p.flow, esc(flow))) +
+        (model === 'multi' ? '' : row(p.notes, `<ul class="list-disc space-y-1 pl-4 text-body">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`));
+      $('pl-gen').textContent = gen;
+      $('pl-gen').closest('section')!.classList.toggle('hidden', model === 'multi');
+      $('pl-nodes-out').textContent = String(nodes);
+    };
+
+    ['pl-nodes', 'pl-speed', 'pl-reserve', 'pl-shared'].forEach((id) => {
+      $(id).addEventListener('input', compute);
+      $(id).addEventListener('change', compute);
+    });
+    $('pl-form').addEventListener('submit', (e) => e.preventDefault());
+    compute();
+  }
+</script>

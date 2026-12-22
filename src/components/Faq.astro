@@ -1,0 +1,24 @@
+---
+import { getDict, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = getDict(lang);
+---
+<section id="faq" class="section border-t border-line">
+  <div class="container-x max-w-4xl">
+    <p class="eyebrow">{d.faq.eyebrow}</p>
+    <h2 class="h2">{d.faq.title}</h2>
+    <div class="panel mt-10 divide-y divide-line">
+      {d.faq.items.map((it) => (
+        <details class="group">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-ink hover:text-accent">
+            <span>{it.q}</span>
+            <span class="chev shrink-0 text-accent transition-transform"><Icon name="chevron" /></span>
+          </summary>
+          <p class="px-5 pb-5 text-sm leading-relaxed">{it.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

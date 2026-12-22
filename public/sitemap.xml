@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://ros.tengbps.com/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://ros.tengbps.com/</loc></url>
+<url><loc>https://ros.tengbps.com/ai-cluster/</loc></url>
+<url><loc>https://ros.tengbps.com/isp/</loc></url>
+<url><loc>https://ros.tengbps.com/en/</loc></url>
+<url><loc>https://ros.tengbps.com/en/ai-cluster/</loc></url>
+<url><loc>https://ros.tengbps.com/en/isp/</loc></url>
+</urlset>

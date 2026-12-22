@@ -1,0 +1,33 @@
+---
+import { getDict, type Lang } from '../i18n';
+import { DOC_URL } from '../constants';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; withNote?: boolean }
+const { lang, withNote = true } = Astro.props;
+const d = getDict(lang);
+---
+<div class="panel overflow-hidden">
+  <div class="flex items-center justify-between gap-3 border-b border-line bg-panel2 px-4 py-2.5">
+    <p class="font-mono text-xs text-muted">{d.snippet.caption}</p>
+    <button type="button" data-copy-target="pfc-snippet" data-toast={d.common.copied} data-fail={d.common.copyFail} class="inline-flex items-center gap-1.5 rounded border border-line px-2.5 py-1 text-xs text-body hover:border-accent hover:text-accent"><Icon name="copy" class="h-3.5 w-3.5" />{d.common.copy}</button>
+  </div>
+<pre id="pfc-snippet" class="term overflow-x-auto p-4 text-[12.5px] leading-6 text-ink"><code><span class="c"># RoCEv2 data (DSCP 26) -&gt; TC 3, CNP (DSCP 48) -&gt; TC 6</span>
+<span class="k">/interface/ethernet/switch/qos/profile</span>
+add dscp=<span class="v">26</span> name=roce traffic-class=<span class="v">3</span>
+add dscp=<span class="v">48</span> name=cnp traffic-class=<span class="v">6</span>
+<span class="k">/interface/ethernet/switch/qos/priority-flow-control</span>
+add name=pfc-tc3 rx=yes tx=yes traffic-class=<span class="v">3</span> \
+    pause-threshold=<span class="v">10%</span> resume-threshold=<span class="v">5%</span>
+<span class="k">/interface/ethernet/switch/qos/port</span>
+set [find name~"qsfp56-dd-.-1"] pfc=pfc-tc3 trust-l3=keep
+<span class="k">/interface/ethernet/switch/qos/tx-manager/queue</span>
+set [find traffic-class=<span class="v">3</span>] ecn=yes
+<span class="k">/interface/ethernet/switch/qos/settings</span>
+set wred-threshold=high</code></pre>
+  {withNote && (
+    <div class="border-t border-line px-4 py-3 text-sm leading-relaxed">
+      <p>{d.snippet.note}</p>
+      <p class="mt-2 text-xs text-muted">{d.common.source}: <a class="text-accent underline underline-offset-2" href={DOC_URL} target="_blank" rel="noopener noreferrer">{d.common.mikrotikDoc}</a></p>
+    </div>
+  )}
+</div>

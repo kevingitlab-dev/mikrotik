@@ -1,0 +1,149 @@
+---
+import { getDict, type Lang } from '../i18n';
+import { CONTACT } from '../constants';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; preset?: string }
+const { lang, preset = '' } = Astro.props;
+const d = getDict(lang);
+const e = d.est;
+const keys = Object.keys(e.types) as Array<keyof typeof e.types>;
+const cfg = JSON.stringify({
+  types: e.types, scale: e.scale, timeline: e.timeline, labels: {
+    heading: e.summaryHeading, fType: e.fType, fScale: e.fScale, fEnv: e.fEnv, fTimeline: e.fTimeline, fName: e.fName, fContact: e.fContact,
+    empty: e.empty, need: e.needType, copied: e.copied, fail: d.common.copyFail, subject: e.mailSubject,
+  }, email: CONTACT.email, preset,
+});
+---
+<section id="contact" class="section border-t border-line bg-panel2" data-estimator={cfg}>
+  <div class="container-x">
+    <p class="eyebrow">{e.eyebrow}</p>
+    <h2 class="h2">{e.title}</h2>
+    <p class="lead">{e.intro}</p>
+    <div class="mt-12 grid gap-6 lg:grid-cols-2">
+      <form id="est-form" class="panel space-y-5 p-5 sm:p-6" novalidate>
+        <fieldset>
+          <legend class="mb-2 text-sm font-medium text-ink">{e.typeLabel}</legend>
+          <div class="grid gap-2 sm:grid-cols-2">
+            {keys.map((k) => (
+              <label class="flex cursor-pointer items-center gap-3 rounded border border-line bg-panel2 px-3 py-2.5 text-sm hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-canvas">
+                <input type="checkbox" name="type" value={k} class="h-4 w-4 shrink-0 accent-[#4C9AE0]" />
+                <span>{e.types[k]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div><label for="f-scale" class="mb-1.5 block text-sm font-medium text-ink">{e.scaleLabel}</label>
+          <select id="f-scale" class="field">{e.scale.map((s, i) => <option value={i}>{s}</option>)}</select></div>
+        <div><label for="f-env" class="mb-1.5 block text-sm font-medium text-ink">{e.envLabel}</label>
+          <textarea id="f-env" rows="4" maxlength="800" class="field" placeholder={e.envPlaceholder}></textarea></div>
+        <div><label for="f-time" class="mb-1.5 block text-sm font-medium text-ink">{e.timelineLabel}</label>
+          <select id="f-time" class="field">{e.timeline.map((s, i) => <option value={i} selected={i === 1}>{s}</option>)}</select></div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div><label for="f-name" class="mb-1.5 block text-sm font-medium text-ink">{e.nameLabel}</label><input id="f-name" type="text" autocomplete="name" maxlength="80" class="field" /></div>
+          <div><label for="f-contact" class="mb-1.5 block text-sm font-medium text-ink">{e.contactLabel}</label><input id="f-contact" type="text" autocomplete="email" maxlength="120" class="field" /></div>
+        </div>
+      </form>
+
+      <div class="flex min-w-0 flex-col gap-4">
+        <section class="panel flex-1 p-5 sm:p-6" aria-labelledby="sum-title">
+          <div class="flex items-center justify-between gap-3 border-b border-line pb-3">
+            <h3 id="sum-title" class="flex items-center gap-2 font-semibold text-ink"><Icon name="file" class="h-5 w-5 text-accent" />{e.summaryTitle}</h3>
+            <span class="tag">RouterOS</span>
+          </div>
+          <div id="summary" class="mt-4 text-sm" aria-live="polite"></div>
+        </section>
+        <section class="panel p-5 sm:p-6" aria-labelledby="ch-title">
+          <h3 id="ch-title" class="mb-3 text-sm font-semibold text-ink">{e.channels}</h3>
+          <div class="grid gap-2 sm:grid-cols-2">
+            <button id="btn-copy" type="button" class="btn btn-primary"><Icon name="copy" class="h-4 w-4" />{e.copy}</button>
+            <a id="btn-mail" href={`mailto:${CONTACT.email}`} class="btn btn-secondary"><Icon name="mail" class="h-4 w-4" />{e.email}</a>
+            <a href={CONTACT.telegramUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><Icon name="send" class="h-4 w-4" />{e.telegram} <span class="font-mono text-xs">{CONTACT.telegramHandle}</span></a>
+            <a href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><Icon name="external" class="h-4 w-4" />{e.form}</a>
+          </div>
+          <p class="mt-3 text-xs text-muted">{e.noBackend}</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { toast, copyText } from '../scripts/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-estimator]');
+  if (root) {
+    const cfg = JSON.parse(root.dataset.estimator as string);
+    const L = cfg.labels;
+    const types: string[] = Object.keys(cfg.types);
+    const state = { types: new Set<string>(), scale: 0, env: '', timeline: 1, name: '', contact: '' };
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
+
+    const lines = (): Array<[string, string]> | null => {
+      if (state.types.size === 0) return null;
+      const empty = L.empty;
+      return [
+        [L.fType, types.filter((k) => state.types.has(k)).map((k) => cfg.types[k]).join(', ')],
+        [L.fScale, cfg.scale[state.scale]],
+        [L.fEnv, state.env.trim() || empty],
+        [L.fTimeline, cfg.timeline[state.timeline]],
+        [L.fName, state.name.trim() || empty],
+        [L.fContact, state.contact.trim() || empty],
+      ];
+    };
+    const plain = () => {
+      const l = lines();
+      return l ? [`[${L.heading}]`, ...l.map(([k, v]) => `${k}: ${v}`)].join('\n') : '';
+    };
+    const render = () => {
+      const l = lines();
+      const mail = $<HTMLAnchorElement>('btn-mail');
+      const box = $('summary');
+      const subject = encodeURIComponent(L.subject);
+      if (!l) {
+        box.innerHTML = `<p class="rounded border border-dashed border-line bg-panel2 p-4">${esc(L.need)}</p>`;
+        mail.href = `mailto:${cfg.email}?subject=${subject}`;
+        return;
+      }
+      box.innerHTML =
+        `<p class="mb-3 font-mono text-xs font-medium text-amber">${esc(L.heading)}</p><dl class="divide-y divide-line">` +
+        l.map(([k, v]) => `<div class="grid gap-1 py-2 sm:grid-cols-[8rem_1fr] sm:gap-3"><dt class="text-xs font-medium text-muted">${esc(k)}</dt><dd class="min-w-0 whitespace-pre-wrap break-words text-ink">${esc(v)}</dd></div>`).join('') +
+        '</dl>';
+      mail.href = `mailto:${cfg.email}?subject=${subject}&body=${encodeURIComponent(plain())}`;
+    };
+
+    document.querySelectorAll<HTMLInputElement>('#est-form input[name="type"]').forEach((c) =>
+      c.addEventListener('change', () => {
+        if (c.checked) state.types.add(c.value);
+        else state.types.delete(c.value);
+        render();
+      }),
+    );
+    $<HTMLSelectElement>('f-scale').addEventListener('change', (e) => { state.scale = Number((e.target as HTMLSelectElement).value); render(); });
+    $<HTMLSelectElement>('f-time').addEventListener('change', (e) => { state.timeline = Number((e.target as HTMLSelectElement).value); render(); });
+    $<HTMLTextAreaElement>('f-env').addEventListener('input', (e) => { state.env = (e.target as HTMLTextAreaElement).value; render(); });
+    $<HTMLInputElement>('f-name').addEventListener('input', (e) => { state.name = (e.target as HTMLInputElement).value; render(); });
+    $<HTMLInputElement>('f-contact').addEventListener('input', (e) => { state.contact = (e.target as HTMLInputElement).value; render(); });
+    $('est-form').addEventListener('submit', (e) => e.preventDefault());
+    $('btn-copy').addEventListener('click', async () => {
+      const t = plain();
+      if (!t) return toast(L.need);
+      toast((await copyText(t)) ? L.copied : L.fail);
+    });
+    $('btn-mail').addEventListener('click', (e) => {
+      if (!plain()) { e.preventDefault(); toast(L.need); }
+    });
+
+    const preselect = (p: string) => {
+      if (!types.includes(p)) return;
+      state.types = new Set([p]);
+      document.querySelectorAll<HTMLInputElement>('#est-form input[name="type"]').forEach((c) => { c.checked = state.types.has(c.value); });
+      render();
+    };
+    if (cfg.preset) preselect(cfg.preset);
+    document.querySelectorAll<HTMLElement>('[data-preset]').forEach((b) =>
+      b.addEventListener('click', () => preselect(b.dataset.preset as string)),
+    );
+    render();
+  }
+</script>

@@ -1,0 +1,64 @@
+---
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang).isp;
+const cfg = JSON.stringify({ unit: t.unitG });
+const field = (id: string, label: string, val: number, min: number, max: number, step = 1) => ({ id, label, val, min, max, step });
+const fields = [
+  field('is-subs', t.subs, 2000, 100, 200000, 100),
+  field('is-plan', t.plan, 300, 10, 10000, 10),
+  field('is-conc', t.conc, 25, 1, 100),
+  field('is-head', t.head, 30, 0, 200, 5),
+  field('is-link', t.link, 10, 1, 400),
+  field('is-util', t.util, 70, 10, 95, 5),
+];
+---
+<div data-isp={cfg} class="grid gap-6 lg:grid-cols-2">
+  <form id="is-form" class="panel grid gap-4 p-5 sm:grid-cols-2 sm:p-6" novalidate>
+    {fields.map((f) => (
+      <div>
+        <label for={f.id} class="mb-1.5 block text-sm font-medium text-ink">{f.label}</label>
+        <input id={f.id} type="number" inputmode="numeric" min={f.min} max={f.max} step={f.step} value={f.val} class="field font-mono" />
+      </div>
+    ))}
+  </form>
+  <section class="panel p-5 sm:p-6" aria-live="polite">
+    <dl id="is-out" class="divide-y divide-line text-sm">
+      {[['peak', t.outPeak], ['rec', t.outRec], ['links', t.outLinks]].map(([k, l]) => (
+        <div class="grid gap-1 py-4 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-4">
+          <dt class="text-body">{l}</dt>
+          <dd data-v={k} class="font-mono text-2xl font-semibold text-ink"></dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-4 text-xs leading-relaxed text-muted">{t.outFormula}</p>
+  </section>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-isp]');
+  if (root) {
+    const unit = (JSON.parse(root.dataset.isp as string) as { unit: string }).unit;
+    const val = (id: string) => {
+      const el = document.getElementById(id) as HTMLInputElement;
+      const n = Number(el.value);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    };
+    const out = document.getElementById('is-out') as HTMLElement;
+    const render = () => {
+      const subs = val('is-subs'), plan = val('is-plan'), conc = val('is-conc') / 100;
+      const head = val('is-head') / 100, link = val('is-link'), util = val('is-util') / 100;
+      const peak = (subs * plan * conc) / 1000; // Gbps
+      const rec = peak * (1 + head);
+      const links = link > 0 && util > 0 ? Math.ceil(rec / (link * util)) + 1 : 0;
+      const g = (n: number) => (n >= 100 ? n.toFixed(0) : n.toFixed(1));
+      const rows = out.querySelectorAll<HTMLElement>('[data-v]');
+      const vals: Record<string, string> = { peak: `${g(peak)} ${unit}`, rec: `${g(rec)} ${unit}`, links: `${links} × ${link}G` };
+      rows.forEach((r) => { r.textContent = vals[r.dataset.v as string]; });
+    };
+    document.getElementById('is-form')!.addEventListener('input', render);
+    document.getElementById('is-form')!.addEventListener('submit', (e) => e.preventDefault());
+    render();
+  }
+</script>

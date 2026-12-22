@@ -1,0 +1,35 @@
+---
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang; label?: string }
+const { lang, label } = Astro.props;
+const d = getDict(lang);
+const xs = [130, 230, 330, 430];
+---
+<svg class="diagram w-full" viewBox="0 0 560 420" role="img" aria-label={label ?? d.hero.fig} xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.75" y="0.75" width="558.5" height="418.5" rx="4" fill="#0e1626" stroke="#1e2a44"/>
+  <text class="sub" x="20" y="28" font-size="11">{d.diagram.fabric} · RoCEv2</text>
+
+  {xs.map((x, i) => (
+    <g>
+      <rect class="node" x={x - 45} y="52" width="90" height="62" rx="4"/>
+      <text x={x} y="78" text-anchor="middle" font-size="12" font-weight="600">{lang === 'en' ? 'Node' : '節點'} {i + 1}</text>
+      <text class="sub" x={x} y="98" text-anchor="middle" font-size="10">ConnectX-7</text>
+      <path class="fabric" d={`M${x} 114V212`} />
+      <path class="flow" d={`M${x} 114V212`} />
+      <text class="sub" x={x + 8} y="168" font-size="10">200G</text>
+    </g>
+  ))}
+
+  <rect class="node-key" x="70" y="212" width="420" height="84" rx="4"/>
+  <text x="280" y="244" text-anchor="middle" font-size="15" font-weight="700">{d.diagram.switch}</text>
+  <text class="amber" x="280" y="266" text-anchor="middle" font-size="11.5">RoCEv2 · DSCP 26 → TC 3 · PFC · ECN</text>
+  <text class="sub" x="280" y="284" text-anchor="middle" font-size="10.5">CNP · DSCP 48 → TC 6</text>
+
+  <path class="office" d="M280 296V352"/>
+  <rect class="node" x="190" y="352" width="180" height="46" rx="4"/>
+  <text x="280" y="372" text-anchor="middle" font-size="12" font-weight="600">{d.diagram.office}</text>
+  <text class="sub" x="280" y="388" text-anchor="middle" font-size="10">{d.diagram.mgmt}</text>
+
+  <line class="fabric" x1="20" y1="372" x2="52" y2="372"/>
+  <text class="sub" x="58" y="376" font-size="10">{d.diagram.link}</text>
+</svg>

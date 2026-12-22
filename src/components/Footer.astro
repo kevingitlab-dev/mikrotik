@@ -1,0 +1,44 @@
+---
+import { path, year, type Lang, getDict } from '../i18n';
+import { CONTACT } from '../constants';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = getDict(lang);
+const links = [
+  { href: path(lang, 'ai-cluster'), label: d.nav.ai },
+  { href: path(lang, 'isp'), label: d.nav.isp },
+  { href: path(lang, '', 'method'), label: d.nav.method },
+  { href: path(lang, '', 'about'), label: d.nav.about },
+  { href: path(lang, '', 'faq'), label: d.nav.faq },
+];
+---
+<footer class="border-t border-line bg-panel2">
+  <div class="container-x grid gap-10 py-14 md:grid-cols-3">
+    <div>
+      <p class="font-bold text-ink">{d.brand}</p>
+      <p class="mt-3 max-w-xs text-sm leading-relaxed">{d.footer.about}</p>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold text-ink">{d.footer.links}</h2>
+      <ul class="mt-3 space-y-2">
+        {links.map((l) => <li><a href={l.href} class="text-sm hover:text-accent">{l.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold text-ink">{d.footer.contact}</h2>
+      <ul class="mt-3 space-y-3 text-sm">
+        <li class="flex flex-wrap items-center gap-2">
+          <Icon name="mail" class="h-4 w-4 shrink-0" />
+          <a class="break-all font-mono text-xs hover:text-accent" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <button type="button" data-copy={CONTACT.email} data-toast={d.footer.emailCopied} data-fail={d.common.copyFail} class="inline-flex items-center gap-1 rounded border border-line px-2 py-1 text-xs hover:border-accent hover:text-accent"><Icon name="copy" class="h-3.5 w-3.5" />{d.footer.copyEmail}</button>
+        </li>
+        <li class="flex items-center gap-2"><Icon name="send" class="h-4 w-4 shrink-0" /><a class="font-mono text-xs hover:text-accent" href={CONTACT.telegramUrl} target="_blank" rel="noopener noreferrer">Telegram {CONTACT.telegramHandle}</a></li>
+        <li class="flex items-center gap-2"><Icon name="external" class="h-4 w-4 shrink-0" /><a class="hover:text-accent" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">{d.est.form}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <p class="container-x py-5 text-xs text-muted">{d.footer.copy.replace('{year}', String(year()))}</p>
+  </div>
+</footer>
